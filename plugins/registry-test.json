@@ -1,0 +1,22 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "registry-test",
+  "name": "Registry Test",
+  "description": "A test entry that checks the submission bot end to end. It will not be merged, only checked.",
+  "type": "script",
+  "repository": "https://github.com/bedirhangull/rex-plugin-registry",
+  "author": {
+    "name": "bedirhangull",
+    "github": "bedirhangull"
+  },
+  "license": "MIT",
+  "tags": [
+    "test",
+    "registry"
+  ],
+  "minRexVersion": "1.0",
+  "install": {
+    "command": "git clone https://github.com/bedirhangull/rex-plugin-registry ~/.config/rex/plugins/registry-test",
+    "config": "require(\"plugins.registry-test\").setup()"
+  }
+}
