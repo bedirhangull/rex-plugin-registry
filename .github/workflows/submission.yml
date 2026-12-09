@@ -1,0 +1,78 @@
+name: Submission
+
+# Turns a "Submit a plugin" issue into a pull request.
+# The issue is untrusted input. It is only ever read from the event file by
+# scripts/issue-to-plugin.mjs, which writes a file after it passes the schema.
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: submission-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  open-pull-request:
+    if: >-
+      github.event.issue.state == 'open' &&
+      contains(github.event.issue.labels.*.name, 'plugin-submission')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Read the form
+        id: form
+        run: node scripts/issue-to-plugin.mjs
+
+      - name: Open or update the pull request
+        if: steps.form.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          PLUGIN_ID: ${{ steps.form.outputs.id }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          branch="submission/issue-${ISSUE_NUMBER}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add "plugins/${PLUGIN_ID}.json"
+          git commit -m "Add plugin: ${PLUGIN_ID}" -m "Submitted in #${ISSUE_NUMBER} by @${ISSUE_AUTHOR}."
+          git push --force origin "$branch"
+
+          if [ -z "$(gh pr list --head "$branch" --state open --json number --jq '.[].number')" ]; then
+            printf 'Adds `plugins/%s.json`, submitted by @%s in #%s.\n\nThe entry passed schema validation when this pull request was opened. Checks do not run on pull requests opened by the bot, so review the file before merging.\n\nCloses #%s\n' \
+              "$PLUGIN_ID" "$ISSUE_AUTHOR" "$ISSUE_NUMBER" "$ISSUE_NUMBER" > "$RUNNER_TEMP/pr-body.md"
+            gh pr create \
+              --base "$BASE_BRANCH" \
+              --head "$branch" \
+              --title "Add plugin: ${PLUGIN_ID}" \
+              --body-file "$RUNNER_TEMP/pr-body.md"
+          fi
+
+      - name: Reply on the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          FORM_OK: ${{ steps.form.outputs.ok }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body-file "$RUNNER_TEMP/submission-comment.md" --edit-last --create-if-none
+          if [ "$FORM_OK" = "true" ]; then
+            gh issue edit "$ISSUE_NUMBER" --remove-label needs-changes || true
+          else
+            gh issue edit "$ISSUE_NUMBER" --add-label needs-changes
+          fi

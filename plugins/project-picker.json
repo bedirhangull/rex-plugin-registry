@@ -1,0 +1,24 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "project-picker",
+  "name": "Project Picker",
+  "description": "Pick a project folder from the command palette and open it in a new window.",
+  "type": "action",
+  "repository": "https://github.com/bedirhangull/rex-plugin-registry",
+  "path": "examples/project-picker",
+  "author": {
+    "name": "Bedirhan",
+    "github": "bedirhangull"
+  },
+  "license": "MIT",
+  "tags": [
+    "projects",
+    "palette",
+    "navigation"
+  ],
+  "minRexVersion": "1.0",
+  "install": {
+    "command": "mkdir -p ~/.config/rex/plugins/project-picker && curl -fsSL https://raw.githubusercontent.com/bedirhangull/rex-plugin-registry/main/examples/project-picker/init.lua -o ~/.config/rex/plugins/project-picker/init.lua",
+    "config": "require(\"plugins.project-picker\").setup{ roots = { \"~/code\" } }"
+  }
+}

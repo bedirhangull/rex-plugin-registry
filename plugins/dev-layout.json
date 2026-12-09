@@ -1,0 +1,24 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "dev-layout",
+  "name": "Dev Layout",
+  "description": "One action that opens a three-pane window: a shell, your dev command and a spare shell.",
+  "type": "action",
+  "repository": "https://github.com/bedirhangull/rex-plugin-registry",
+  "path": "examples/dev-layout",
+  "author": {
+    "name": "Bedirhan",
+    "github": "bedirhangull"
+  },
+  "license": "MIT",
+  "tags": [
+    "layout",
+    "panes",
+    "workflow"
+  ],
+  "minRexVersion": "1.0",
+  "install": {
+    "command": "mkdir -p ~/.config/rex/plugins/dev-layout && curl -fsSL https://raw.githubusercontent.com/bedirhangull/rex-plugin-registry/main/examples/dev-layout/init.lua -o ~/.config/rex/plugins/dev-layout/init.lua",
+    "config": "require(\"plugins.dev-layout\").setup{ command = \"npm run dev\" }"
+  }
+}

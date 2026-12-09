@@ -1,0 +1,34 @@
+name: Validate
+
+on:
+  pull_request:
+    paths:
+      - "plugins/**"
+      - "schema/**"
+      - "scripts/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/validate.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Check every entry
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: npm run validate -- --online
+
+      - run: npm test

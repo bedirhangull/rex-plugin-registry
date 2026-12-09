@@ -1,0 +1,47 @@
+# Contributing
+
+## Add a plugin with a pull request
+
+1. Fork the repository.
+2. Create `plugins/<id>.json`. Copy an existing entry to start from. The file name must match the `id`.
+3. Check it:
+
+   ```sh
+   npm install
+   npm run validate
+   ```
+
+4. Open a pull request with only that file in it. One plugin per pull request.
+
+If you would rather not touch git, [use the form](https://github.com/bedirhangull/rex-plugin-registry/issues/new?template=submit-plugin.yml).
+
+## What gets accepted
+
+- The plugin does something for Rex: an action, a script, key bindings, a theme, or a tool that talks to Rex.
+- The repository is public, has a license, and its README says how to install and use the plugin.
+- You wrote it, or the author agreed to the listing.
+- The description says what it does in one plain sentence. No marketing copy, no emoji.
+- The `install` steps work when pasted into a terminal as they are.
+
+## What gets declined or removed
+
+- Plugins that collect data, download and run code the README does not mention, or do something other than what they say.
+- Entries whose repository is gone, private or archived with no working replacement.
+- Duplicate listings of the same plugin.
+
+Anyone can report a listing with the [update form](https://github.com/bedirhangull/rex-plugin-registry/issues/new?template=update-plugin.yml).
+
+## Writing a plugin
+
+The [README](README.md#how-plugins-are-installed) describes the install convention, and [`examples/`](examples) has working plugins to copy from. The Rex documentation covers the API:
+
+- [Configuration file](https://www.superlogical.com/rex/docs/customize/config)
+- [Custom actions](https://www.superlogical.com/rex/docs/customize/actions)
+- [Lua scripts](https://www.superlogical.com/rex/docs/automate/lua-scripts) and [events](https://www.superlogical.com/rex/docs/automate/lua-events)
+- [Lua API reference](https://www.superlogical.com/rex/docs/reference/lua)
+
+`rex config check path/to/init.lua` loads a file without changing anything and reports mistakes. Run it before you publish.
+
+## Changing the schema or the tooling
+
+Open an issue first if the change affects existing entries. Run `npm test` and `npm run build` before you open the pull request.

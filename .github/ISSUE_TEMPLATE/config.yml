@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Browse the marketplace
+    url: https://github.com/bedirhangull/rex-plugin-marketplace
+    about: Search the plugins that are already listed.
+  - name: Rex documentation
+    url: https://www.superlogical.com/rex/docs/
+    about: How Rex configuration, actions and Lua scripts work.

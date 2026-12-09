@@ -1,0 +1,126 @@
+name: Submit a plugin
+description: Add your plugin to the registry. A pull request is opened for you.
+title: "Add plugin: "
+labels: ["plugin-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fill this in and a bot opens the pull request for you. You can edit the issue afterwards and the pull request follows.
+
+        The plugin must live in a **public GitHub repository** with a license and a README that says how to install it.
+  - type: input
+    id: name
+    attributes:
+      label: Plugin name
+      description: How it should appear in the marketplace. 2 to 48 characters.
+      placeholder: Project Picker
+    validations:
+      required: true
+  - type: input
+    id: id
+    attributes:
+      label: Plugin ID
+      description: Lowercase letters, digits and hyphens. Becomes the URL and the file name.
+      placeholder: project-picker
+    validations:
+      required: true
+  - type: input
+    id: description
+    attributes:
+      label: Description
+      description: One sentence, 16 to 160 characters. Say what it does, not what it is built with.
+      placeholder: Pick a project folder from the command palette and open it in a new window.
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      description: |
+        action: custom actions loaded from init.lua. script: run once with `rex do`. events: a script that keeps running and reacts with `rex.on`. keymap: key bindings and modes. theme: colors. integration: a program or tool that talks to Rex.
+      options:
+        - action
+        - script
+        - events
+        - keymap
+        - theme
+        - integration
+    validations:
+      required: true
+  - type: input
+    id: repository
+    attributes:
+      label: Repository
+      placeholder: https://github.com/you/rex-project-picker
+    validations:
+      required: true
+  - type: input
+    id: path
+    attributes:
+      label: Path inside the repository
+      description: Only when the plugin is not at the root of the repository.
+      placeholder: plugins/project-picker
+  - type: input
+    id: homepage
+    attributes:
+      label: Homepage
+      description: Docs or a demo, if you have one besides the repository.
+      placeholder: https://example.com/project-picker
+  - type: input
+    id: author
+    attributes:
+      label: Author name
+      description: Defaults to your GitHub username.
+      placeholder: Ada Lovelace
+  - type: input
+    id: license
+    attributes:
+      label: License
+      description: SPDX identifier of the plugin's license.
+      placeholder: MIT
+    validations:
+      required: true
+  - type: input
+    id: tags
+    attributes:
+      label: Tags
+      description: Up to six, comma separated, lowercase.
+      placeholder: projects, palette, navigation
+  - type: input
+    id: min-rex-version
+    attributes:
+      label: Minimum Rex version
+      description: The oldest Rex version you tested with. `rex version` prints yours.
+      placeholder: "1.0"
+  - type: textarea
+    id: install-command
+    attributes:
+      label: Install command
+      description: The shell command that fetches the plugin.
+      placeholder: git clone https://github.com/you/rex-project-picker ~/.config/rex/plugins/project-picker
+      render: shell
+  - type: textarea
+    id: install-config
+    attributes:
+      label: Config snippet
+      description: Lua to add to ~/.config/rex/init.lua, if the plugin is loaded from there.
+      placeholder: require("plugins.project-picker").setup()
+      render: lua
+  - type: input
+    id: install-run
+    attributes:
+      label: Run command
+      description: For scripts started with `rex do`.
+      placeholder: rex do ~/.config/rex/plugins/pwd-labels/pwd-labels.lua --all
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: The repository is public and has a license.
+          required: true
+        - label: The README explains how to install and use the plugin.
+          required: true
+        - label: I wrote this plugin or have the author's permission to list it.
+          required: true

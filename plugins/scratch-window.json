@@ -1,0 +1,24 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "scratch-window",
+  "name": "Scratch Window",
+  "description": "Open a throwaway shell in a new window from the command palette or a key.",
+  "type": "action",
+  "repository": "https://github.com/bedirhangull/rex-plugin-registry",
+  "path": "examples/scratch-window",
+  "author": {
+    "name": "Bedirhan",
+    "github": "bedirhangull"
+  },
+  "license": "MIT",
+  "tags": [
+    "windows",
+    "shell",
+    "palette"
+  ],
+  "minRexVersion": "1.0",
+  "install": {
+    "command": "mkdir -p ~/.config/rex/plugins/scratch-window && curl -fsSL https://raw.githubusercontent.com/bedirhangull/rex-plugin-registry/main/examples/scratch-window/init.lua -o ~/.config/rex/plugins/scratch-window/init.lua",
+    "config": "require(\"plugins.scratch-window\").setup{ key = \"shift+cmd+s\" }"
+  }
+}

@@ -1,0 +1,35 @@
+name: Update or remove a plugin
+description: Change a listing, report a broken one, or ask for one to be taken down.
+title: "Update plugin: "
+labels: ["plugin-update"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The fastest way to change a listing is a pull request that edits `plugins/<id>.json`. Use this form if you would rather describe the change, or if you are reporting someone else's plugin.
+  - type: input
+    id: id
+    attributes:
+      label: Plugin ID
+      description: The last part of the plugin's URL in the marketplace.
+      placeholder: project-picker
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What should happen?
+      options:
+        - Update the listing
+        - Remove the listing
+        - The plugin is broken or its repository is gone
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What should change, and why.
+    validations:
+      required: true
