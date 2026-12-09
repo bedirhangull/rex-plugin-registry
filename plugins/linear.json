@@ -16,6 +16,9 @@
     "tickets",
     "workflow"
   ],
+  "platforms": [
+    "macos"
+  ],
   "minRexVersion": "1.0.1",
   "install": {
     "command": "git clone https://github.com/bedirhangull/rex-linear ~/.config/rex/plugins/linear",
