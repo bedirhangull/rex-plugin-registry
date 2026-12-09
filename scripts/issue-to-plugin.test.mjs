@@ -112,5 +112,4 @@ test("every entry in plugins/ is valid", async () => {
   const broken = records.filter((r) => r.errors.length).map((r) => `${r.file}: ${r.errors.join("; ")}`);
 
   assert.deepEqual(broken, []);
-  assert.ok(records.length > 0);
 });

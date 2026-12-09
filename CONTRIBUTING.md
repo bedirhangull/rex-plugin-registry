@@ -3,7 +3,7 @@
 ## Add a plugin with a pull request
 
 1. Fork the repository.
-2. Create `plugins/<id>.json`. Copy an existing entry to start from. The file name must match the `id`.
+2. Create `plugins/<id>.json`. Start from [the example in the README](README.md#what-an-entry-looks-like). The file name must match the `id`.
 3. Check it:
 
    ```sh
@@ -12,6 +12,8 @@
    ```
 
 4. Open a pull request with only that file in it. One plugin per pull request.
+
+`main` is protected, so this is the only way in, for maintainers too. The Validate check has to pass before a pull request can be merged.
 
 If you would rather not touch git, [use the form](https://github.com/bedirhangull/rex-plugin-registry/issues/new?template=submit-plugin.yml).
 
@@ -33,7 +35,7 @@ Anyone can report a listing with the [update form](https://github.com/bedirhangu
 
 ## Writing a plugin
 
-The [README](README.md#how-plugins-are-installed) describes the install convention, and [`examples/`](examples) has working plugins to copy from. The Rex documentation covers the API:
+The README describes [how plugins are installed](README.md#how-plugins-are-installed) and [how to lay out a plugin repository](README.md#layout-of-a-plugin-repository). The Rex documentation covers the API:
 
 - [Configuration file](https://www.superlogical.com/rex/docs/customize/config)
 - [Custom actions](https://www.superlogical.com/rex/docs/customize/actions)
@@ -41,6 +43,8 @@ The [README](README.md#how-plugins-are-installed) describes the install conventi
 - [Lua API reference](https://www.superlogical.com/rex/docs/reference/lua)
 
 `rex config check path/to/init.lua` loads a file without changing anything and reports mistakes. Run it before you publish.
+
+Your repository needs no particular branch setup to be listed. People install from its default branch, though, so it is worth turning off force pushes there, and tagging a release when you want a version people can pin.
 
 ## Changing the schema or the tooling
 
