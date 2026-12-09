@@ -48,6 +48,17 @@ If a coding agent is doing the writing, point it at [AGENTS.md](AGENTS.md). It h
 
 Your repository needs no particular branch setup to be listed. People install from its default branch, though, so it is worth turning off force pushes there, and tagging a release when you want a version people can pin.
 
+## Reviewing a submission
+
+For maintainers. A submission arrives as a pull request, opened by its author or by the bot from the form.
+
+1. Read the entry. It should be the only file in the pull request.
+2. Open the repository it points to. Check the license and the README's install steps, and read the code to see that it does what the description says. Do not run it to find out.
+3. Wait for `validate`. On a pull request the bot opened, it shows as a status with a link to the run. GitHub may also show a workflow waiting for approval there. That one can be left alone: it is the same check, and the status already covers it.
+4. Squash and merge. The form's issue closes with it, and the plugin is published within a few minutes.
+
+To ask for changes on a form submission, comment on the issue. When its author edits the issue, the bot updates the pull request and the check runs again.
+
 ## Changing the schema or the tooling
 
 Open an issue first if the change affects existing entries. Run `npm test` and `npm run build` before you open the pull request.
