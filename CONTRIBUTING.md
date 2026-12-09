@@ -44,6 +44,8 @@ The README describes [how plugins are installed](README.md#how-plugins-are-insta
 
 `rex config check path/to/init.lua` loads a file without changing anything and reports mistakes. Run it before you publish.
 
+If a coding agent is doing the writing, point it at [AGENTS.md](AGENTS.md). It has the same rules in the order an agent needs them, with examples that were checked against Rex, and a way to test a plugin without touching your own configuration.
+
 Your repository needs no particular branch setup to be listed. People install from its default branch, though, so it is worth turning off force pushes there, and tagging a release when you want a version people can pin.
 
 ## Changing the schema or the tooling

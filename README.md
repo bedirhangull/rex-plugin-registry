@@ -15,6 +15,12 @@ Your plugin needs a public GitHub repository with a license and a README that ex
 
 A maintainer reviews the pull request. Once it is merged, the plugin is published within a few minutes.
 
+**Working with a coding agent?** [AGENTS.md](AGENTS.md) is written for it. It covers how to write a plugin, how to test it and how to list it. Paste this to start:
+
+```
+Read https://raw.githubusercontent.com/bedirhangull/rex-plugin-registry/main/AGENTS.md and help me build and publish a Rex plugin.
+```
+
 To change or remove a listing, open a pull request that edits or deletes its file, or [use the update form](https://github.com/bedirhangull/rex-plugin-registry/issues/new?template=update-plugin.yml).
 
 ## What an entry looks like
@@ -122,6 +128,7 @@ plugins/      one <id>.json per listed plugin, and nothing else
 schema/       plugin.schema.json, the rules an entry has to meet
 scripts/      validate, build, and the reader for the issue form
 .github/      the issue forms, the pull request template and the workflows
+AGENTS.md     the guide a coding agent reads to build and list a plugin
 ```
 
 `main` is protected. Nothing is pushed to it directly: every change arrives as a pull request, the Validate check has to pass, and merges are squashed.
