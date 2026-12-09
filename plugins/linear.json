@@ -1,0 +1,24 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "linear",
+  "name": "Linear",
+  "description": "Pick one of your Linear issues from the command palette. It moves to In Progress and opens in its own window, with a command of your choice.",
+  "type": "action",
+  "repository": "https://github.com/bedirhangull/rex-linear",
+  "author": {
+    "name": "bedirhangull",
+    "github": "bedirhangull"
+  },
+  "license": "MIT",
+  "tags": [
+    "linear",
+    "issues",
+    "tickets",
+    "workflow"
+  ],
+  "minRexVersion": "1.0.1",
+  "install": {
+    "command": "git clone https://github.com/bedirhangull/rex-linear ~/.config/rex/plugins/linear",
+    "config": "require(\"plugins.linear\").setup()"
+  }
+}
