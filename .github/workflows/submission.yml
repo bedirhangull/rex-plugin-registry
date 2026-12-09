@@ -65,8 +65,10 @@ jobs:
               --body-file "$RUNNER_TEMP/pr-body.md"
           fi
 
-          # A pull request opened with this token does not start pull_request
-          # workflows, so the required check is started by hand on the branch.
+          # GitHub holds the pull_request workflows of a pull request opened
+          # with this token until someone approves them. So the required check
+          # is started by hand on the branch, and Validate reports its result
+          # to the pull request as a commit status.
           gh workflow run validate.yml --ref "$branch"
 
       - name: Reply on the issue
