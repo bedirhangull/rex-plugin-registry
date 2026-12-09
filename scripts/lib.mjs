@@ -61,7 +61,12 @@ export async function schemaErrors(entry) {
 
 /** Every entry in plugins/, with the file it came from and any parse error. */
 export async function loadEntries() {
-  const files = (await readdir(PLUGINS_DIR)).filter((f) => !f.startsWith(".")).sort();
+  // An empty registry is a valid one, with or without the folder.
+  const found = await readdir(PLUGINS_DIR).catch((err) => {
+    if (err.code === "ENOENT") return [];
+    throw err;
+  });
+  const files = found.filter((f) => !f.startsWith(".")).sort();
   const entries = [];
   for (const file of files) {
     const full = path.join(PLUGINS_DIR, file);

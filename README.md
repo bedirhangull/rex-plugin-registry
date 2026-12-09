@@ -2,6 +2,8 @@
 
 The list of community plugins for the [Rex](https://www.superlogical.com/rex) terminal. Every plugin shown in the [Rex plugin marketplace](https://github.com/bedirhangull/rex-plugin-marketplace) is one JSON file in [`plugins/`](plugins).
 
+The registry holds listings only. A plugin's code lives in its author's own repository.
+
 This is a community project. It is not affiliated with or endorsed by Superlogical.
 
 ## Add your plugin
@@ -75,7 +77,54 @@ Rex has no plugin manager. It loads `~/.config/rex/init.lua`, and `require` load
 
 Scripts and event handlers are not loaded from `init.lua`. They are started with `rex do path/to/script.lua`.
 
-[`examples/`](examples) has five small plugins that follow this convention. They are listed in the registry too.
+## Layout of a plugin repository
+
+```
+rex-project-picker/
+├── init.lua      entry point, returns a table
+├── README.md     what it does, how to install it, its options
+└── LICENSE
+```
+
+`init.lua` returns a table. A plugin that takes options exports `setup`:
+
+```lua
+local M = {}
+
+function M.setup(opts)
+  opts = opts or {}
+
+  rex.action{
+    name  = "scratch",
+    title = "Open Scratch Window",
+    run   = function()
+      local _, err = rex.session.new_window{
+        layout = rex.layout.block{ flavor = "com.superlogical.terminal.shell" },
+      }
+      if err ~= nil then error(err, 0) end
+    end,
+  }
+
+  if opts.key then rex.bind(opts.key, "scratch") end
+end
+
+return M
+```
+
+- A `script` or `events` plugin is a single Lua file that people run with `rex do`. Name it after the plugin, for example `pwd-labels.lua`.
+- Several plugins can share one repository. Give each its own folder and set `path` in its entry.
+- People install from your default branch, so keep it working. `rex config check path/to/init.lua` loads a file without changing anything and reports mistakes.
+
+## What is in this repository
+
+```
+plugins/      one <id>.json per listed plugin, and nothing else
+schema/       plugin.schema.json, the rules an entry has to meet
+scripts/      validate, build, and the reader for the issue form
+.github/      the issue forms, the pull request template and the workflows
+```
+
+`main` is protected. Nothing is pushed to it directly: every change arrives as a pull request, the Validate check has to pass, and merges are squashed.
 
 ## How it works
 
@@ -103,4 +152,4 @@ npm test
 
 ## License
 
-The tooling and the example plugins are [MIT](LICENSE). Each listed plugin has its own license, named in its entry.
+The tooling is [MIT](LICENSE). Each listed plugin has its own license, named in its entry.
