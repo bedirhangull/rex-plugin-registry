@@ -1,14 +1,15 @@
 name: Validate
 
+# The "validate" job is a required check on main, so it runs on every pull
+# request, whatever it touches. A check that is skipped can never pass.
+#
+# workflow_dispatch is for pull requests opened by the Submission workflow:
+# GitHub does not start pull_request workflows for those, so Submission starts
+# this one on the branch itself.
+
 on:
   pull_request:
-    paths:
-      - "plugins/**"
-      - "schema/**"
-      - "scripts/**"
-      - "package.json"
-      - "package-lock.json"
-      - ".github/workflows/validate.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read
