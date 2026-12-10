@@ -51,7 +51,7 @@ To change or remove a listing, open a pull request that edits or deletes its fil
 | `description` | yes | One sentence, 16 to 160 characters. |
 | `type` | yes | One of the [types](#plugin-types) below. |
 | `repository` | yes | `https://github.com/owner/repo`. |
-| `author` | yes | `name`, and optionally `github` (username without the @). |
+| `author` | yes | `name`, and optionally `github` (username without the @). Also optional, shown next to the name: `x` (username), `bluesky` (handle), `mastodon` (`user@server`), `linkedin` (`in/name` or `company/name`), `youtube` (`@handle`) and `website` (`https://`). |
 | `license` | yes | SPDX identifier, such as `MIT`. |
 | `path` | no | Directory inside the repository, when the plugin is not at the root. |
 | `homepage` | no | Docs or demo, if it is not the repository. |
@@ -136,13 +136,14 @@ AGENTS.md     the guide a coding agent reads to build and list a plugin
 ## How it works
 
 ```
-issue form ─┐
-            ├─▶ pull request ─▶ validate ─▶ merge ─▶ publish ─▶ registry.json ─▶ marketplace
-pull request┘
+issue form ─┐                  ┌─▶ validate
+            ├─▶ pull request ─┤                ─▶ merge ─▶ publish ─▶ registry.json ─▶ marketplace
+pull request┘                  └─▶ security review
 ```
 
 - **Validate** runs on every pull request: the schema, file names, duplicate names, and whether the repository and path exist.
 - **Submission** turns a "Submit a plugin" issue into a pull request.
+- **Security review** reads the plugin a pull request lists, at one commit, and asks Claude whether it is safe to list. It never runs the plugin. A new listing that passes every check and the review is merged and published by the bot; anything else gets a comment saying why a maintainer has to look. See [Reviewing a submission](CONTRIBUTING.md#reviewing-a-submission).
 - **Publish** runs on every merge and once a day. It builds [`registry.json`](https://bedirhangull.github.io/rex-plugin-registry/registry.json) with star counts and dates, and publishes it to GitHub Pages. The marketplace reads that file.
 
 ## Work on the registry

@@ -68,6 +68,39 @@
           "description": "GitHub username, without the @.",
           "type": "string",
           "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$"
+        },
+        "x": {
+          "description": "X (Twitter) username, without the @.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_]{1,15}$"
+        },
+        "bluesky": {
+          "description": "Bluesky handle, such as ada.bsky.social, without the @.",
+          "type": "string",
+          "maxLength": 253,
+          "pattern": "^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z][a-z0-9-]{0,62}$"
+        },
+        "mastodon": {
+          "description": "Mastodon account as user@server, such as ada@hachyderm.io.",
+          "type": "string",
+          "maxLength": 120,
+          "pattern": "^[A-Za-z0-9_]{1,30}@([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z][a-z0-9-]{0,62}$"
+        },
+        "linkedin": {
+          "description": "The part of a LinkedIn link after linkedin.com/, such as in/ada or company/acme.",
+          "type": "string",
+          "pattern": "^(in|company)/[A-Za-z0-9_%-]{2,100}$"
+        },
+        "youtube": {
+          "description": "YouTube handle, with the @.",
+          "type": "string",
+          "pattern": "^@[A-Za-z0-9._-]{3,30}$"
+        },
+        "website": {
+          "description": "The author's own site.",
+          "type": "string",
+          "maxLength": 200,
+          "pattern": "^https://[^\\s]+$"
         }
       }
     },

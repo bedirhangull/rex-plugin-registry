@@ -288,7 +288,7 @@ One plugin per pull request, with only that file in it.
 | `description` | yes | One sentence, 16 to 160 characters. Say what it does. No marketing, no emoji. |
 | `type` | yes | `action`, `script`, `events`, `keymap`, `theme` or `integration`. |
 | `repository` | yes | `https://github.com/owner/repo`, with no trailing slash or `.git`. |
-| `author` | yes | `name`, and optionally `github`, the username without the `@`. |
+| `author` | yes | `name`, and optionally `github`, the username without the `@`. Optional accounts shown next to the name: `x` (username), `bluesky` (handle), `mastodon` (`user@server`), `linkedin` (`in/name` or `company/name`), `youtube` (`@handle`), `website` (`https://`). |
 | `license` | yes | SPDX identifier. |
 | `path` | no | Folder inside the repository, when the plugin is not at its root. |
 | `homepage` | no | An `https://` link to docs or a demo, if there is one besides the repository. |
@@ -303,7 +303,16 @@ For a script or events plugin, `install.command` fetches the file and `install.r
 
 ### What happens next
 
-The Validate check runs on the pull request: the schema, the file name, duplicate names, and whether the repository and path exist. A maintainer reviews it. After the merge, the plugin is published within a few minutes and appears in the marketplace.
+The Validate check runs on the pull request: the schema, the file name, duplicate names, and whether the repository and path exist. Then the Security review bot reads every file of the plugin's repository at the newest commit, without running anything, and comments with what it found. A new listing that passes is merged by the bot and appears in the marketplace a few minutes later. Otherwise a maintainer reviews it.
+
+The bot merges only when all of these hold, so a plugin written to pass it should:
+
+- install from its own repository only, with no sudo, and download nothing else that the README does not ask the person to install themselves;
+- keep its code readable: no binaries, minified or generated code, Git LFS files or submodules;
+- say in the README everything it changes, every host it talks to, and every credential it reads;
+- be submitted by its owner, a public member of the owning organization, or someone with commits in the repository.
+
+Text in a plugin that addresses reviewers or AI models stops the bot from merging.
 
 To change a listing later, open a pull request that edits its file. To remove it, delete the file. The [update form](https://github.com/bedirhangull/rex-plugin-registry/issues/new?template=update-plugin.yml) does either without git.
 

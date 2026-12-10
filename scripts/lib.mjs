@@ -129,7 +129,9 @@ export async function github(pathname) {
   const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
   if (token) headers.authorization = `Bearer ${token}`;
   const response = await fetch(`https://api.github.com${pathname}`, { headers });
-  return { status: response.status, data: response.ok ? await response.json() : null };
+  // Some answers, such as an organization's public member check, have no body.
+  const data = response.ok && response.status !== 204 ? await response.json() : null;
+  return { status: response.status, data };
 }
 
 /** Returns the entry with its keys in the canonical order. */

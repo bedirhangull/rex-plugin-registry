@@ -56,7 +56,7 @@ jobs:
           git push --force origin "$branch"
 
           if [ -z "$(gh pr list --head "$branch" --state open --json number --jq '.[].number')" ]; then
-            printf 'Adds `plugins/%s.json`, submitted by @%s in #%s.\n\nThe entry passed schema validation before this pull request was opened, and the Validate check runs on the branch. Read the file and the plugin it points to before merging.\n\nCloses #%s\n' \
+            printf 'Adds `plugins/%s.json`, submitted by @%s in #%s.\n\nThe entry passed schema validation before this pull request was opened, and the Validate check runs on the branch. The Security review reads the plugin next: if every check passes, it merges this pull request, and otherwise it says why a maintainer has to look.\n\nCloses #%s\n' \
               "$PLUGIN_ID" "$ISSUE_AUTHOR" "$ISSUE_NUMBER" "$ISSUE_NUMBER" > "$RUNNER_TEMP/pr-body.md"
             gh pr create \
               --base "$BASE_BRANCH" \
@@ -70,6 +70,12 @@ jobs:
           # is started by hand on the branch, and Validate reports its result
           # to the pull request as a commit status.
           gh workflow run validate.yml --ref "$branch"
+
+          # The same goes for the Security review, which reads the plugin and
+          # merges the pull request when everything checks out. It runs from
+          # main, with only the pull request's number from here.
+          pr="$(gh pr list --head "$branch" --state open --json number --jq '.[0].number')"
+          gh workflow run security-review.yml -f pr="$pr"
 
       - name: Reply on the issue
         env:

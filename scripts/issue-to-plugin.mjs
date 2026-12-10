@@ -23,6 +23,7 @@ const FIELDS = {
   "path inside the repository": "path",
   "homepage": "homepage",
   "author name": "authorName",
+  "your accounts": "links",
   "license": "license",
   "tags": "tags",
   "minimum rex version": "minRexVersion",
@@ -49,6 +50,53 @@ export function parseForm(body) {
   return values;
 }
 
+const LINK_NAMES = {
+  x: "X",
+  bluesky: "Bluesky",
+  mastodon: "Mastodon",
+  linkedin: "LinkedIn",
+  youtube: "YouTube",
+  website: "website",
+};
+
+/** Hosts whose /@name pages are not Mastodon accounts. */
+const NOT_MASTODON = new Set(["youtube.com", "medium.com", "threads.net", "tiktok.com", "instagram.com", "x.com", "twitter.com"]);
+
+/**
+ * Turns the "Your accounts" box, one link per line, into author fields.
+ * The schema checks each value afterwards; this only works out which is which.
+ */
+export function parseLinks(text) {
+  const fields = {};
+  const errors = [];
+  for (const raw of String(text ?? "").split(/[\s,]+/).filter(Boolean)) {
+    let url;
+    try {
+      url = new URL(/^[a-z]+:\/\//i.test(raw) ? raw : `https://${raw}`);
+    } catch {
+      errors.push(`accounts: "${raw}" is not a link`);
+      continue;
+    }
+    const host = url.hostname.toLowerCase().replace(/^(www|m)\./, "");
+    const [first, second] = url.pathname.split("/").filter(Boolean).map(decodeURIComponent);
+    let key;
+    let value;
+    if ((host === "x.com" || host === "twitter.com") && first && !second) [key, value] = ["x", first.replace(/^@/, "")];
+    else if (host === "bsky.app" && first === "profile" && second) [key, value] = ["bluesky", second.replace(/^@/, "").toLowerCase()];
+    else if (host === "linkedin.com" && (first === "in" || first === "company") && second) [key, value] = ["linkedin", `${first}/${second}`];
+    else if (host === "youtube.com" && first?.startsWith("@") && !second) [key, value] = ["youtube", first];
+    else if (first?.startsWith("@") && !second && !NOT_MASTODON.has(host)) [key, value] = ["mastodon", `${first.slice(1)}@${host}`];
+    else if (url.protocol === "https:" && !NOT_MASTODON.has(host)) [key, value] = ["website", url.pathname === "/" && !url.search ? url.origin : url.href];
+    else {
+      errors.push(`accounts: "${raw}" is not a link to X, Bluesky, Mastodon, LinkedIn, YouTube or an https website`);
+      continue;
+    }
+    if (fields[key]) errors.push(`accounts: more than one ${LINK_NAMES[key]} link`);
+    else fields[key] = value;
+  }
+  return { fields, errors };
+}
+
 export function toEntry(form, issueAuthor) {
   const entry = {
     $schema: SCHEMA_URL,
@@ -57,7 +105,7 @@ export function toEntry(form, issueAuthor) {
     description: form.description,
     type: form.type,
     repository: (form.repository ?? "").replace(/\.git$/, "").replace(/\/+$/, ""),
-    author: { name: form.authorName || issueAuthor, github: issueAuthor },
+    author: { name: form.authorName || issueAuthor, github: issueAuthor, ...parseLinks(form.links).fields },
     license: form.license,
   };
   if (form.path) entry.path = form.path.replace(/^\/+|\/+$/g, "");
@@ -86,9 +134,10 @@ async function exists(file) {
 async function main() {
   const event = JSON.parse(await readFile(process.env.GITHUB_EVENT_PATH, "utf8"));
   const issue = event.issue;
-  const entry = toEntry(parseForm(issue.body), issue.user.login);
+  const form = parseForm(issue.body);
+  const entry = toEntry(form, issue.user.login);
 
-  const errors = await schemaErrors(entry);
+  const errors = [...parseLinks(form.links).errors, ...(await schemaErrors(entry))];
   let target = null;
 
   if (errors.length === 0) {
@@ -114,7 +163,9 @@ async function main() {
     ? [
         `Thanks @${issue.user.login}! The form checks out, so I opened a pull request that adds \`plugins/${entry.id}.json\`.`,
         "",
-        "A maintainer will take a look. To change anything, edit this issue and the pull request updates itself.",
+        "Next, a bot reads the plugin's code. If everything checks out, it merges the pull request and the plugin is listed a few minutes later. If not, it says why on the pull request, and a maintainer takes a look.",
+        "",
+        "To change anything, edit this issue and the pull request updates itself.",
       ]
     : [
         `Thanks @${issue.user.login}! A few things need fixing before this can go in:`,

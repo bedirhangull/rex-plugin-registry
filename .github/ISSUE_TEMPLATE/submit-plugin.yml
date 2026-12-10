@@ -73,6 +73,15 @@ body:
       label: Author name
       description: Defaults to your GitHub username.
       placeholder: Ada Lovelace
+  - type: textarea
+    id: links
+    attributes:
+      label: Your accounts
+      description: Optional. Links shown next to your name on the plugin's page, one per line. X, Bluesky, Mastodon, LinkedIn, YouTube, and one website.
+      placeholder: |
+        https://x.com/ada
+        https://bsky.app/profile/ada.bsky.social
+        https://ada.dev
   - type: input
     id: license
     attributes:
