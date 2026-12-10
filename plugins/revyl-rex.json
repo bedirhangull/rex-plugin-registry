@@ -1,0 +1,27 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "revyl-rex",
+  "name": "Revyl",
+  "description": "Revyl cloud iPhones, Android devices and cloud Macs, live and touchable in a Rex pane beside your agent.",
+  "type": "integration",
+  "repository": "https://github.com/RevylAI/revyl-rex",
+  "author": {
+    "name": "Revyl",
+    "github": "RevylAI"
+  },
+  "license": "MIT",
+  "tags": [
+    "ios",
+    "android",
+    "devices",
+    "agents",
+    "testing"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "minRexVersion": "1.0.0",
+  "install": {
+    "command": "curl -fsSL https://raw.githubusercontent.com/RevylAI/revyl-rex/main/install.sh | sh"
+  }
+}
