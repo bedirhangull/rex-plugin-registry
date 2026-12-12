@@ -1,0 +1,30 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "diffdeck",
+  "name": "DiffDeck",
+  "description": "Toggle a pane with the uncommitted Git changes of the current terminal's folder, across all repositories inside it.",
+  "type": "action",
+  "repository": "https://github.com/sab1tm/rex-diffdeck",
+  "homepage": "https://github.com/sab1tm/diffdeck",
+  "author": {
+    "name": "Sabit Murzaliev",
+    "github": "sab1tm"
+  },
+  "license": "MIT",
+  "tags": [
+    "git",
+    "diff",
+    "review",
+    "changes",
+    "agents"
+  ],
+  "platforms": [
+    "macos",
+    "linux"
+  ],
+  "minRexVersion": "1.0",
+  "install": {
+    "command": "git clone https://github.com/sab1tm/rex-diffdeck ~/.config/rex/plugins/diffdeck",
+    "config": "require(\"plugins.diffdeck\").setup{ key = \"shift+cmd+g\" }"
+  }
+}
