@@ -1,0 +1,28 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "rex-crew",
+  "name": "rex-crew",
+  "description": "Run a crew of coding agents (Claude Code, Codex, OpenCode) side by side in a Rex tab, led by one agent.",
+  "type": "integration",
+  "repository": "https://github.com/Ashon/rex-crew",
+  "author": {
+    "name": "ashon",
+    "github": "Ashon"
+  },
+  "license": "MIT",
+  "tags": [
+    "agents",
+    "multi-agent",
+    "claude-code",
+    "codex",
+    "opencode",
+    "skills"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "minRexVersion": "1.0.1",
+  "install": {
+    "command": "git clone https://github.com/Ashon/rex-crew.git ~/git/rex-crew && ~/git/rex-crew/install.sh"
+  }
+}
