@@ -25,6 +25,7 @@ const FIELDS = {
   "author name": "authorName",
   "license": "license",
   "tags": "tags",
+  "platforms": "platforms",
   "minimum rex version": "minRexVersion",
   "install command": "installCommand",
   "config snippet": "installConfig",
@@ -64,6 +65,11 @@ export function toEntry(form, issueAuthor) {
   if (form.homepage) entry.homepage = form.homepage;
   if (form.tags) {
     entry.tags = [...new Set(form.tags.split(/[,\n]/).map((t) => t.trim().toLowerCase()).filter(Boolean))];
+  }
+  // A multiple-choice dropdown arrives as "macOS, Linux". Lowercased, the
+  // options are the schema's values; anything else fails the schema check.
+  if (form.platforms) {
+    entry.platforms = [...new Set(form.platforms.split(",").map((p) => p.trim().toLowerCase()).filter(Boolean))];
   }
   if (form.minRexVersion) entry.minRexVersion = form.minRexVersion;
   const install = {};

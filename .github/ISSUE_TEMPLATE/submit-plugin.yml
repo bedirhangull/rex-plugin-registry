@@ -87,6 +87,18 @@ body:
       label: Tags
       description: Up to six, comma separated, lowercase.
       placeholder: projects, palette, navigation
+  - type: dropdown
+    id: platforms
+    attributes:
+      label: Platforms
+      description: The Rex clients the plugin works on. Leave it empty when it works on all of them.
+      multiple: true
+      options:
+        - macOS
+        - iOS
+        - Windows
+        - Linux
+        - FreeBSD
   - type: input
     id: min-rex-version
     attributes:
