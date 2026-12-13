@@ -1,6 +1,6 @@
 # Rex plugin registry
 
-The list of community plugins for the [Rex](https://www.superlogical.com/rex) terminal. Every plugin shown in the [Rex plugin marketplace](https://github.com/bedirhangull/rex-plugin-marketplace) is one JSON file in [`plugins/`](plugins).
+The list of community plugins for the [Rex](https://www.superlogical.com/rex) terminal. Every plugin shown in the [Rex plugin marketplace](https://rex-plugin-marketplace.vercel.app) is one JSON file in [`plugins/`](plugins).
 
 The registry holds listings only. A plugin's code lives in its author's own repository.
 
