@@ -25,6 +25,6 @@
   "minRexVersion": "1.0",
   "install": {
     "command": "git clone https://github.com/sab1tm/rex-diffdeck ~/.config/rex/plugins/diffdeck",
-    "config": "require(\"plugins.diffdeck\").setup{ key = \"shift+cmd+g\" }"
+    "config": "require(\"plugins.diffdeck\").setup()"
   }
 }

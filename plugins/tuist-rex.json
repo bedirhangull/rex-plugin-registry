@@ -19,6 +19,10 @@
     "agents",
     "xcode"
   ],
+  "platforms": [
+    "macos",
+    "linux"
+  ],
   "minRexVersion": "1.0",
   "install": {
     "command": "curl -fsSL https://raw.githubusercontent.com/tuist/tuist/main/rex/install.sh | sh"
