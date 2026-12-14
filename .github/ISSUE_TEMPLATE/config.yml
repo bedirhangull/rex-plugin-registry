@@ -1,7 +1,7 @@
 blank_issues_enabled: false
 contact_links:
   - name: Browse the marketplace
-    url: https://rex-plugin-marketplace.vercel.app
+    url: https://rexpluginmarketplace.com
     about: Search the plugins that are already listed.
   - name: Rex documentation
     url: https://www.superlogical.com/rex/docs/
