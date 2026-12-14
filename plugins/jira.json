@@ -1,0 +1,28 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "jira",
+  "name": "Jira",
+  "description": "Pick one of your Jira issues from the command palette. It moves to In Progress and opens in its own window, with a command of your choice.",
+  "type": "action",
+  "repository": "https://github.com/herenereh/rex-jira",
+  "author": {
+    "name": "herenereh",
+    "github": "herenereh"
+  },
+  "license": "MIT",
+  "tags": [
+    "jira",
+    "issues",
+    "tickets",
+    "workflow",
+    "atlassian"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "minRexVersion": "1.0.1",
+  "install": {
+    "command": "git clone https://github.com/herenereh/rex-jira ~/.config/rex/plugins/jira",
+    "config": "require(\"plugins.jira\").setup{ site = \"your-team.atlassian.net\", email = \"you@example.com\" }"
+  }
+}
