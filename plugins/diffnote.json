@@ -1,0 +1,29 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "diffnote",
+  "name": "Diffnote",
+  "description": "Open diffnote, a terminal UI for reviewing git diffs and leaving line comments, in a floating pane on the focused agent's repo.",
+  "type": "action",
+  "repository": "https://github.com/galihhhp/diffnote",
+  "path": "rex",
+  "author": {
+    "name": "galihhhp",
+    "github": "galihhhp"
+  },
+  "license": "MIT",
+  "tags": [
+    "git",
+    "diff",
+    "review",
+    "code-review",
+    "agents"
+  ],
+  "platforms": [
+    "macos",
+    "linux"
+  ],
+  "install": {
+    "command": "mkdir -p ~/.config/rex/plugins/diffnote && curl -fsSL https://raw.githubusercontent.com/galihhhp/diffnote/main/rex/diffnote.lua -o ~/.config/rex/plugins/diffnote/init.lua",
+    "config": "require(\"plugins.diffnote\").setup({ key = \"cmd+shift+r\" })"
+  }
+}
