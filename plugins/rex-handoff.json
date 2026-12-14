@@ -1,0 +1,28 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "rex-handoff",
+  "name": "Agent Handoff",
+  "description": "When Claude Code or Codex stops on its usage limit, open another agent in a new tab, already briefed on the last reply.",
+  "type": "action",
+  "repository": "https://github.com/clementrog/rex-handoff",
+  "author": {
+    "name": "Clément Rog",
+    "github": "clementrog"
+  },
+  "license": "MIT",
+  "tags": [
+    "agents",
+    "claude-code",
+    "codex",
+    "handoff",
+    "palette"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "minRexVersion": "1.0.1",
+  "install": {
+    "command": "git clone https://github.com/clementrog/rex-handoff ~/.config/rex/plugins/handoff",
+    "config": "require(\"plugins.handoff\").setup()"
+  }
+}
