@@ -1,6 +1,6 @@
 {
   "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
-  "id": "rex-handoff",
+  "id": "handoff",
   "name": "Agent Handoff",
   "description": "When Claude Code or Codex stops on its usage limit, open another agent in a new tab, already briefed on the last reply.",
   "type": "action",
