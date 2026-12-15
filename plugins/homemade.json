@@ -1,0 +1,27 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "homemade",
+  "name": "Homemade",
+  "description": "Open, wake, sleep and create your Homemade VMs from the command palette, with an SSH session in a new tab.",
+  "type": "action",
+  "repository": "https://github.com/usehomemade/rex-homemade",
+  "homepage": "https://docs.homemade.dev/rex",
+  "author": {
+    "name": "Homemade",
+    "github": "tunctn"
+  },
+  "license": "MIT",
+  "tags": [
+    "homemade",
+    "vm",
+    "ssh",
+    "remote",
+    "cloud",
+    "palette"
+  ],
+  "minRexVersion": "1.0.1",
+  "install": {
+    "command": "curl -fsSL -o ~/.config/rex/homemade.lua https://raw.githubusercontent.com/usehomemade/rex-homemade/main/homemade.lua",
+    "config": "require(\"homemade\").setup()"
+  }
+}
