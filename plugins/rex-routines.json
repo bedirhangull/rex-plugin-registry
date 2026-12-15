@@ -1,0 +1,30 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "rex-routines",
+  "name": "rex-routines",
+  "description": "Start saved prompts for coding agents in Rex tabs, by hand or on a cron schedule, and see each agent's status in a live view.",
+  "type": "action",
+  "repository": "https://github.com/hermanschutte/rex-routines",
+  "author": {
+    "name": "hermanschutte",
+    "github": "hermanschutte"
+  },
+  "license": "MIT",
+  "tags": [
+    "agents",
+    "claude-code",
+    "schedule",
+    "cron",
+    "palette",
+    "dashboard"
+  ],
+  "platforms": [
+    "macos",
+    "linux"
+  ],
+  "minRexVersion": "1.0.1",
+  "install": {
+    "command": "git clone https://github.com/hermanschutte/rex-routines ~/.config/rex/rex-routines",
+    "config": "require(\"rex-routines\").setup{ key = \"shift+cmd+r\" }"
+  }
+}
