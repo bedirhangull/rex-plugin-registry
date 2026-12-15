@@ -1,0 +1,28 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "rexphone",
+  "name": "RexPhone",
+  "description": "Control your own Android phone or emulator in a Rex pane beside your coding agent, or watch a Lusor Cloud session.",
+  "type": "integration",
+  "repository": "https://github.com/lusor-ai/rexphone",
+  "homepage": "https://lusor.ai/blog/rexphone",
+  "author": {
+    "name": "Lusor",
+    "github": "lusor-ai"
+  },
+  "license": "MIT",
+  "tags": [
+    "android",
+    "emulator",
+    "adb",
+    "devices",
+    "testing",
+    "agents"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "install": {
+    "command": "git clone https://github.com/lusor-ai/rexphone.git && cd rexphone && ./install.sh"
+  }
+}
