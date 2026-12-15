@@ -1,0 +1,27 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "rex-beside",
+  "name": "rex-beside",
+  "description": "Runs commands and shows documents, code reviews and other coding agents in panes beside the one you type in.",
+  "type": "integration",
+  "repository": "https://github.com/olujicz/rex-beside",
+  "author": {
+    "name": "Zoran Olujic",
+    "github": "olujicz"
+  },
+  "license": "MIT",
+  "tags": [
+    "panes",
+    "code-review",
+    "markdown",
+    "agents"
+  ],
+  "platforms": [
+    "macos",
+    "linux"
+  ],
+  "install": {
+    "command": "git clone https://github.com/olujicz/rex-beside ~/.local/share/rex-beside && ~/.local/share/rex-beside/install.sh",
+    "config": "require(\"rex-beside\").setup{}"
+  }
+}
