@@ -1,0 +1,19 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "rexcraft",
+  "name": "rexcraft",
+  "description": "Key bindings and commands for Rex Terminal. Open your coding agents in splits, floating panes, worker tabs, worktrees or on remote hosts...",
+  "type": "script",
+  "repository": "https://github.com/prashanth-cn/rexcraft",
+  "author": {
+    "name": "Prashanth",
+    "github": "prashanth-cn"
+  },
+  "license": "MIT",
+  "platforms": [
+    "macos"
+  ],
+  "install": {
+    "command": "curl -fsSL https://raw.githubusercontent.com/prashanth-cn/rexcraft/main/install.sh | bash"
+  }
+}
