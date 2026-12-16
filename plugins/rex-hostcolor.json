@@ -1,0 +1,27 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "rex-hostcolor",
+  "name": "rex-hostcolor",
+  "description": "Tints ssh panes by host and shows the host, nested ssh hops and root shells in the pane header.",
+  "type": "events",
+  "repository": "https://github.com/williamrowell/rex-hostcolor",
+  "author": {
+    "name": "Billy Rowell",
+    "github": "williamrowell"
+  },
+  "license": "MIT",
+  "tags": [
+    "ssh",
+    "remote",
+    "colors",
+    "root",
+    "panes"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "minRexVersion": "1.0",
+  "install": {
+    "command": "git clone https://github.com/williamrowell/rex-hostcolor ~/.local/share/rex-hostcolor && ~/.local/share/rex-hostcolor/install.sh"
+  }
+}
