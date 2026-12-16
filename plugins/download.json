@@ -1,0 +1,29 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "download",
+  "name": "rex-download",
+  "description": "Download a file from the focused terminal's machine, local or remote, with a picker or from a copied file name.",
+  "type": "action",
+  "repository": "https://github.com/williamrowell/rex-download",
+  "author": {
+    "name": "Billy Rowell",
+    "github": "williamrowell"
+  },
+  "license": "MIT",
+  "tags": [
+    "download",
+    "files",
+    "remote",
+    "ssh",
+    "tailscale",
+    "palette"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "minRexVersion": "1.0",
+  "install": {
+    "command": "mkdir -p ~/.config/rex && curl -fsSL -o ~/.config/rex/download.lua https://raw.githubusercontent.com/williamrowell/rex-download/main/download.lua",
+    "config": "require(\"download\").setup{ key = \"alt+cmd+s\", selection_key = \"alt+shift+cmd+s\" }"
+  }
+}
