@@ -1,0 +1,29 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "filecmd",
+  "name": "rex-filecmd",
+  "description": "Run a command of your choice, such as samtools or less, on a copied file path in a floating pane.",
+  "type": "action",
+  "repository": "https://github.com/williamrowell/rex-filecmd",
+  "author": {
+    "name": "Billy Rowell",
+    "github": "williamrowell"
+  },
+  "license": "MIT",
+  "tags": [
+    "files",
+    "commands",
+    "clipboard",
+    "floating-pane",
+    "bioinformatics",
+    "palette"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "minRexVersion": "1.0",
+  "install": {
+    "command": "mkdir -p ~/.config/rex && curl -fsSL -o ~/.config/rex/filecmd.lua https://raw.githubusercontent.com/williamrowell/rex-filecmd/main/filecmd.lua",
+    "config": "require(\"filecmd\").setup{ key = \"alt+cmd+o\" }"
+  }
+}
