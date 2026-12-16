@@ -21,7 +21,7 @@
   ],
   "minRexVersion": "1.0.1",
   "install": {
-    "command": "curl -fsSL -o ~/.config/rex/homemade.lua https://raw.githubusercontent.com/usehomemade/rex-homemade/main/homemade.lua",
+    "command": "mkdir -p ~/.config/rex && curl -fsSL -o ~/.config/rex/homemade.lua https://raw.githubusercontent.com/usehomemade/rex-homemade/main/homemade.lua",
     "config": "require(\"homemade\").setup()"
   }
 }
