@@ -1,0 +1,30 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "rex-claude-history",
+  "name": "Claude History",
+  "description": "List your closed Claude Code sessions from all your machines in the command palette, and open one again in a new tab in its own folder.",
+  "type": "action",
+  "repository": "https://github.com/hermanschutte/rex-claude-history",
+  "author": {
+    "name": "hermanschutte",
+    "github": "hermanschutte"
+  },
+  "license": "MIT",
+  "tags": [
+    "claude-code",
+    "sessions",
+    "resume",
+    "history",
+    "palette",
+    "agents"
+  ],
+  "platforms": [
+    "macos",
+    "linux"
+  ],
+  "minRexVersion": "1.0.1",
+  "install": {
+    "command": "git clone https://github.com/hermanschutte/rex-claude-history ~/.config/rex/rex-claude-history",
+    "config": "require(\"rex-claude-history\").setup{}"
+  }
+}
