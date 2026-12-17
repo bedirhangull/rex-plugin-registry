@@ -1,0 +1,17 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "rex-tree",
+  "name": "Rex-tree",
+  "description": "A live file tree for Claude Code in a Rex pane: git status, and a shimmer on the files Claude reads and edits",
+  "type": "action",
+  "repository": "https://github.com/travelingflwr/rex-tree",
+  "homepage": "https://github.com/travelingflwr/rex-tree",
+  "author": {
+    "name": "travelingflwr",
+    "github": "travelingflwr"
+  },
+  "license": "MIT",
+  "install": {
+    "command": "curl -fsSL https://raw.githubusercontent.com/travelingflwr/rex-tree/main/install.sh | sh"
+  }
+}
