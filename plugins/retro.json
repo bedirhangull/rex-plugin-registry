@@ -1,0 +1,20 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "retro",
+  "name": "Retro",
+  "description": "Apply phosphor and LCD color presets from the command palette.",
+  "type": "action",
+  "repository": "https://github.com/huangcheng/rex-plugin-retro",
+  "author": {
+    "name": "HUANG Cheng",
+    "github": "huangcheng"
+  },
+  "license": "MIT",
+  "tags": ["theme", "colors", "retro", "lcd", "phosphor", "palette"],
+  "minRexVersion": "1.0",
+  "platforms": ["macos", "ios"],
+  "install": {
+    "command": "git clone https://github.com/huangcheng/rex-plugin-retro ~/.config/rex/plugins/retro",
+    "config": "require(\"plugins.retro\").setup()"
+  }
+}
