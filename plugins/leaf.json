@@ -1,0 +1,30 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "leaf",
+  "name": "Leaf",
+  "description": "Read PDFs, Markdown and office files, review diffs, PRs and agent plans, and open a whiteboard, WebKit browser or mobile simulator in a Rex pane.",
+  "type": "integration",
+  "repository": "https://github.com/DeepanshuMishraa/leaf",
+  "homepage": "https://leaf.dipxsy.app",
+  "author": {
+    "name": "Deepanshu Mishra",
+    "github": "DeepanshuMishraa"
+  },
+  "license": "MIT",
+  "tags": [
+    "reader",
+    "pdf",
+    "diff",
+    "browser",
+    "simulator",
+    "agents"
+  ],
+  "platforms": [
+    "macos",
+    "linux"
+  ],
+  "minRexVersion": "1.0.1",
+  "install": {
+    "command": "command -v leaf >/dev/null 2>&1 || curl -fsSL https://raw.githubusercontent.com/DeepanshuMishraa/leaf/main/site/public/install.sh | sh && PATH=\"$HOME/.local/bin:$PATH\" leaf rex install"
+  }
+}
