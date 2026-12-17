@@ -1,0 +1,29 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "herdrex",
+  "name": "Herdrex",
+  "description": "Serve local or SSH Herdr and herdr-core (hc) sessions as Rex hosts, and manage running bridges and floating TUIs from the command palette.",
+  "type": "integration",
+  "repository": "https://github.com/elonnzhang/Herdrex",
+  "author": {
+    "name": "elonnzhang",
+    "github": "elonnzhang"
+  },
+  "license": "MIT",
+  "tags": [
+    "herdr",
+    "multiplexer",
+    "remote-host",
+    "ssh",
+    "agents",
+    "palette"
+  ],
+  "platforms": [
+    "macos",
+    "linux"
+  ],
+  "minRexVersion": "1.0.1",
+  "install": {
+    "command": "curl -fsSL https://raw.githubusercontent.com/elonnzhang/Herdrex/main/install.sh | sh && PATH=\"$HOME/.local/bin:$PATH\" herdrex rex install"
+  }
+}
