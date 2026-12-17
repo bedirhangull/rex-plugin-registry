@@ -75,13 +75,32 @@ The full rules are in [`schema/plugin.schema.json`](schema/plugin.schema.json). 
 
 ## How plugins are installed
 
-Rex has no plugin manager. It loads `~/.config/rex/init.lua`, and `require` loads other Lua files beside it. The convention this registry recommends:
+Rex has no plugin manager of its own. It loads `~/.config/rex/init.lua`, and `require` loads other Lua files beside it. The convention this registry recommends:
 
 1. Put the plugin in `~/.config/rex/plugins/<id>/`, with `init.lua` as its entry point.
 2. Load it from `~/.config/rex/init.lua` with `require("plugins.<id>")`. If the plugin takes options, export a `setup` function: `require("plugins.<id>").setup{ ... }`.
 3. Run `rex config reload`.
 
 Scripts and event handlers are not loaded from `init.lua`. They are started with `rex do path/to/script.lua`.
+
+### With rexpkg
+
+[rexpkg](https://github.com/bedirhangull/rexpkg) does those steps for you, for plugins whose listing follows the convention:
+
+```sh
+brew install bedirhangull/tap/rexpkg
+rexpkg init                 # adds one require line to your init.lua
+rexpkg install <id>
+```
+
+It pins each plugin to a commit, checks the result with `rex config check` before Rex loads it, and undoes the change if the plugin fails to load. `rexpkg update` shows what changed upstream before it applies anything, and `rexpkg remove` takes a plugin out again.
+
+rexpkg never runs a listing's install commands. It follows only these shapes, for `action` and `keymap` plugins:
+
+- `install.command` is `git clone <the plugin's repository> ~/.config/rex/plugins/<id>`, or downloads one `.lua` file from the plugin's own repository with `curl`.
+- `install.config` is a single `require("...")` line, optionally with `.setup{ ... }`. The options in it become the plugin's starting options.
+
+Publish works this out for every plugin and sets `rexpkg` in `registry.json`. The marketplace shows `rexpkg install <id>` for those plugins and the listing's own steps for the rest. Plugins with their own installer stay welcome; they're installed by hand, as their listing says.
 
 ## Layout of a plugin repository
 
@@ -126,7 +145,7 @@ return M
 ```
 plugins/      one <id>.json per listed plugin, and nothing else
 schema/       plugin.schema.json, the rules an entry has to meet
-scripts/      validate, build, and the reader for the issue form
+scripts/      validate, build, the reader for the issue form, and the rexpkg rules
 .github/      the issue forms, the pull request template and the workflows
 AGENTS.md     the guide a coding agent reads to build and list a plugin
 ```
@@ -141,9 +160,9 @@ issue form ─┐
 pull request┘
 ```
 
-- **Validate** runs on every pull request: the schema, file names, duplicate names, and whether the repository and path exist.
+- **Validate** runs on every pull request: the schema, file names, duplicate names, and whether the repository and path exist. Its job summary also says whether rexpkg can install each changed plugin, and why not. That part never fails the check.
 - **Submission** turns a "Submit a plugin" issue into a pull request.
-- **Publish** runs on every merge and once a day. It builds [`registry.json`](https://bedirhangull.github.io/rex-plugin-registry/registry.json) with star counts and dates, and publishes it to GitHub Pages. The marketplace reads that file.
+- **Publish** runs on every merge and once a day. It builds [`registry.json`](https://bedirhangull.github.io/rex-plugin-registry/registry.json) with star counts, dates and the `rexpkg` flag, and publishes it to GitHub Pages. The marketplace and rexpkg read that file.
 
 ## Work on the registry
 

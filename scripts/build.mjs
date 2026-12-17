@@ -1,10 +1,12 @@
 // Builds dist/registry.json, the file the marketplace site reads.
 // Adds what a plugin author should not have to keep up to date by hand:
-// stars and last push from GitHub, and the date the entry was added.
+// stars and last push from GitHub, the date the entry was added, and whether
+// rexpkg can install the plugin.
 import { execFileSync } from "node:child_process";
 import { copyFile, mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { ROOT, SCHEMA_PATH, github, loadEntries, parseRepository, validateAll } from "./lib.mjs";
+import { rexpkgPlan } from "./rexpkg.mjs";
 
 const DIST = path.join(ROOT, "dist");
 const REPO_URL = "https://github.com/bedirhangull/rex-plugin-registry";
@@ -69,6 +71,7 @@ for (const { file, entry } of records) {
     updatedAt: stats?.updatedAt ?? null,
     defaultBranch: stats?.defaultBranch ?? null,
     archived: stats?.archived ?? false,
+    rexpkg: rexpkgPlan(plugin).installable,
   });
 }
 plugins.sort((a, b) => a.name.localeCompare(b.name, "en"));

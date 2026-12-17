@@ -26,6 +26,9 @@ jobs:
       statuses: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          # The parent commit too, so the rexpkg step can tell which entries changed.
+          fetch-depth: 2
 
       - uses: actions/setup-node@v7
         with:
@@ -40,6 +43,11 @@ jobs:
         run: npm run validate -- --online
 
       - run: npm test
+
+      - name: Say whether rexpkg can install the changed plugins
+        if: always()
+        continue-on-error: true
+        run: node scripts/rexpkg-report.mjs
 
       - name: Report the result to the pull request
         if: always() && github.event_name == 'workflow_dispatch'
