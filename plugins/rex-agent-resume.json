@@ -1,0 +1,30 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "rex-agent-resume",
+  "name": "rex-agent-resume",
+  "description": "Restores coding agents including agy, codex, and pi across Rex server restarts with tiered permission matching, OSC 7577 hooks, and proxy preservation.",
+  "type": "integration",
+  "repository": "https://github.com/wuyuxiangX/rex-agent-resume",
+  "author": {
+    "name": "wuyuxiangX",
+    "github": "wuyuxiangX"
+  },
+  "license": "MIT",
+  "tags": [
+    "resume",
+    "recovery",
+    "agents",
+    "codex",
+    "osc7577",
+    "proxy"
+  ],
+  "platforms": [
+    "macos",
+    "linux"
+  ],
+  "minRexVersion": "1.0",
+  "install": {
+    "command": "curl -fsSL https://raw.githubusercontent.com/wuyuxiangX/rex-agent-resume/main/install.sh | sh",
+    "config": "require(\"rex-agent-resume\").setup{}"
+  }
+}
