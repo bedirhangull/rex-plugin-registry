@@ -2,7 +2,7 @@
   "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
   "id": "homemade",
   "name": "Homemade",
-  "description": "Open, wake, sleep and create your Homemade VMs from the command palette, with an SSH session in a new tab.",
+  "description": "Open, wake, sleep and create your Homemade VMs and sandboxes from the command palette, with an SSH session in a new tab.",
   "type": "action",
   "repository": "https://github.com/usehomemade/rex-homemade",
   "homepage": "https://docs.homemade.dev/rex",
@@ -17,7 +17,7 @@
     "ssh",
     "remote",
     "cloud",
-    "palette"
+    "sandbox"
   ],
   "minRexVersion": "1.0.1",
   "install": {
