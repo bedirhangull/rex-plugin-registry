@@ -1,0 +1,23 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "numpane",
+  "name": "Rex Numbered Pane",
+  "description": "Number split-pane headers in Rex and jump to panes with Ctrl+1 through Ctrl+9.",
+  "type": "keymap",
+  "repository": "https://github.com/cxa/rext",
+  "path": "plugins/numpane",
+  "homepage": "https://github.com/cxa/rext/tree/main/plugins/numpane",
+  "author": {
+    "name": "realazy",
+    "github": "cxa"
+  },
+  "license": "MIT",
+  "tags": [
+    "panes",
+    "navigation",
+    "shortcuts"
+  ],
+  "install": {
+    "command": "(\n  installer=$(mktemp) || exit\n  trap 'rm -f \"$installer\"' EXIT\n  curl -fsSL https://raw.githubusercontent.com/cxa/rext/main/install.sh -o \"$installer\" &&\n    sh \"$installer\" numpane\n)"
+  }
+}
