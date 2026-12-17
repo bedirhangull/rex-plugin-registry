@@ -1,0 +1,29 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "rexstage",
+  "name": "RexStage",
+  "description": "Native macOS preview workspace beside Rex for localhost, Markdown, Mermaid, PDFs, before/after image diffs, video frames, and mobile viewing over Tailscale.",
+  "type": "integration",
+  "repository": "https://github.com/wuyuxiangX/rexstage",
+  "author": {
+    "name": "wuyuxiangX",
+    "github": "wuyuxiangX"
+  },
+  "license": "MIT",
+  "tags": [
+    "preview",
+    "markdown",
+    "mermaid",
+    "diff",
+    "browser",
+    "media"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "minRexVersion": "1.0",
+  "install": {
+    "command": "curl -fsSL https://raw.githubusercontent.com/wuyuxiangX/rexstage/main/install.sh | sh",
+    "config": "require(\"rexstage\").setup{}"
+  }
+}
