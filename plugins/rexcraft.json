@@ -2,8 +2,8 @@
   "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
   "id": "rexcraft",
   "name": "rexcraft",
-  "description": "Key bindings and commands for Rex Terminal. Open your coding agents in splits, floating panes, worker tabs, worktrees or on remote hosts...",
-  "type": "script",
+  "description": "Key bindings and commands for Rex that open coding agents in splits, floating panes, worker tabs, worktrees or on remote hosts.",
+  "type": "integration",
   "repository": "https://github.com/prashanth-cn/rexcraft",
   "author": {
     "name": "Prashanth",
