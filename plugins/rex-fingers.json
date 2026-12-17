@@ -1,0 +1,29 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "rex-fingers",
+  "name": "rex-fingers",
+  "description": "Letter hints over the paths, URLs, hashes, and agent resume commands in a pane; type a hint to copy, paste, or open it",
+  "type": "action",
+  "repository": "https://github.com/xeind/rex-fingers",
+  "author": {
+    "name": "xeind",
+    "github": "xeind"
+  },
+  "license": "MIT",
+  "tags": [
+    "hints",
+    "copy",
+    "clipboard",
+    "keyboard",
+    "agents",
+    "tmux-fingers"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "minRexVersion": "1.0",
+  "install": {
+    "command": "sh -c 'script=$(curl -fsSL https://raw.githubusercontent.com/xeind/rex-fingers/main/scripts/install.sh) && sh -c \"$script\"'",
+    "config": "local fingers_dir = os.getenv(\"HOME\") .. \"/.config/rex/plugins/rex-fingers\"\nlocal fingers = dofile(fingers_dir .. \"/lua/rex-fingers/init.lua\")\nfingers.setup{ binary = fingers_dir .. \"/bin/rex-fingers\" }"
+  }
+}
