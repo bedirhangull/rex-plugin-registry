@@ -2,10 +2,13 @@ import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import Ajv2020 from "ajv/dist/2020.js";
+import { checkRecipe } from "./rexpkg.mjs";
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const PLUGINS_DIR = path.join(ROOT, "plugins");
+export const RECIPES_DIR = path.join(ROOT, "recipes");
 export const SCHEMA_PATH = path.join(ROOT, "schema", "plugin.schema.json");
+export const RECIPE_SCHEMA_PATH = path.join(ROOT, "schema", "recipe.schema.json");
 
 /** Field order used when the tooling writes an entry. */
 export const FIELD_ORDER = [
@@ -25,19 +28,23 @@ export const FIELD_ORDER = [
   "install",
 ];
 
-let validator;
+const validators = new Map();
 
-export async function getValidator() {
-  if (!validator) {
-    const schema = JSON.parse(await readFile(SCHEMA_PATH, "utf8"));
+async function validatorFor(schemaPath) {
+  if (!validators.has(schemaPath)) {
+    const schema = JSON.parse(await readFile(schemaPath, "utf8"));
     const ajv = new Ajv2020({ allErrors: true, strict: true });
-    validator = ajv.compile(schema);
+    validators.set(schemaPath, ajv.compile(schema));
   }
-  return validator;
+  return validators.get(schemaPath);
 }
 
-function describe(error) {
-  const where = error.instancePath ? error.instancePath.slice(1).replaceAll("/", ".") : "entry";
+export function getValidator() {
+  return validatorFor(SCHEMA_PATH);
+}
+
+function describe(error, what = "entry") {
+  const where = error.instancePath ? error.instancePath.slice(1).replaceAll("/", ".") : what;
   switch (error.keyword) {
     case "required":
       return `${where}: missing "${error.params.missingProperty}"`;
@@ -47,6 +54,8 @@ function describe(error) {
       return `${where}: must be one of ${error.params.allowedValues.join(", ")}`;
     case "pattern":
       return `${where}: has an unexpected format`;
+    case "propertyNames":
+      return `${where}: "${error.params.propertyName}" has an unexpected format`;
     default:
       return `${where}: ${error.message}`;
   }
@@ -59,20 +68,20 @@ export async function schemaErrors(entry) {
   return [...new Set(validate.errors.map(describe))];
 }
 
-/** Every entry in plugins/, with the file it came from and any parse error. */
-export async function loadEntries() {
-  // An empty registry is a valid one, with or without the folder.
-  const found = await readdir(PLUGINS_DIR).catch((err) => {
+/** Every .json file in a folder, parsed, with any parse error. */
+async function loadFolder(dir, name) {
+  // An empty folder is a valid one, and so is none at all.
+  const found = await readdir(dir).catch((err) => {
     if (err.code === "ENOENT") return [];
     throw err;
   });
   const files = found.filter((f) => !f.startsWith(".")).sort();
-  const entries = [];
+  const records = [];
   for (const file of files) {
-    const full = path.join(PLUGINS_DIR, file);
+    const full = path.join(dir, file);
     const record = { file, full, entry: null, errors: [] };
     if (!file.endsWith(".json")) {
-      record.errors.push("plugins/ only holds .json files");
+      record.errors.push(`${name}/ only holds .json files`);
     } else {
       try {
         record.entry = JSON.parse(await readFile(full, "utf8"));
@@ -80,9 +89,62 @@ export async function loadEntries() {
         record.errors.push(`not valid JSON: ${err.message}`);
       }
     }
-    entries.push(record);
+    records.push(record);
   }
-  return entries;
+  return records;
+}
+
+/** Every entry in plugins/, with the file it came from and any parse error. */
+export function loadEntries() {
+  return loadFolder(PLUGINS_DIR, "plugins");
+}
+
+/**
+ * Every recipe in recipes/. A recipe says how rexpkg installs a plugin whose
+ * listing it can't follow; its file is named after the plugin it is for.
+ * `entry` holds the recipe, as it does for a plugin's record.
+ */
+export function loadRecipes() {
+  return loadFolder(RECIPES_DIR, "recipes");
+}
+
+/** A recipe as it is published and as rexpkg reads it: without $schema. */
+export function publishedRecipe(recipe) {
+  const { $schema: _schema, ...rest } = recipe;
+  return rest;
+}
+
+/**
+ * Checks every recipe: the schema, what rexpkg itself would refuse, and that
+ * it belongs to a listed plugin.
+ */
+export async function validateRecipes(recipes, entries) {
+  const validate = await validatorFor(RECIPE_SCHEMA_PATH);
+  const ids = new Set(entries.filter((r) => r.entry).map((r) => r.entry.id));
+  for (const record of recipes) {
+    if (!record.entry) continue;
+    if (!validate(record.entry)) {
+      record.errors.push(...new Set(validate.errors.map((e) => describe(e, "recipe"))));
+    }
+    const refused = record.errors.length ? null : checkRecipe(publishedRecipe(record.entry));
+    if (refused) record.errors.push(`rexpkg would refuse it: ${refused}`);
+    const id = record.file.replace(/\.json$/, "");
+    if (!ids.has(id)) {
+      record.errors.push(`there is no plugins/${id}.json: a recipe is named after the plugin it installs`);
+    }
+  }
+  return recipes;
+}
+
+/** Recipes by plugin id, for the ones that passed. */
+export function recipesById(recipes) {
+  const byId = new Map();
+  for (const record of recipes) {
+    if (record.entry && record.errors.length === 0) {
+      byId.set(record.file.replace(/\.json$/, ""), publishedRecipe(record.entry));
+    }
+  }
+  return byId;
 }
 
 /** Checks the schema cannot express: file names and duplicates. */

@@ -1,23 +1,32 @@
-// Builds dist/registry.json, the file the marketplace site reads.
+// Builds dist/registry.json, the file the marketplace site and rexpkg read.
 // Adds what a plugin author should not have to keep up to date by hand:
-// stars and last push from GitHub, the date the entry was added, and whether
-// rexpkg can install the plugin.
+// stars and last push from GitHub, the date the entry was added, the
+// plugin's recipe from recipes/ when it has one, and whether rexpkg can
+// install the plugin.
 import { execFileSync } from "node:child_process";
 import { copyFile, mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { ROOT, SCHEMA_PATH, github, loadEntries, parseRepository, validateAll } from "./lib.mjs";
+import {
+  RECIPE_SCHEMA_PATH, ROOT, SCHEMA_PATH, github, loadEntries, loadRecipes, parseRepository,
+  recipesById, validateAll, validateRecipes,
+} from "./lib.mjs";
 import { rexpkgPlan } from "./rexpkg.mjs";
 
 const DIST = path.join(ROOT, "dist");
 const REPO_URL = "https://github.com/bedirhangull/rex-plugin-registry";
 
 const records = await validateAll(await loadEntries());
-const broken = records.filter((r) => r.errors.length);
+const recipeRecords = await validateRecipes(await loadRecipes(), records);
+const broken = [
+  ...records.filter((r) => r.errors.length).map((r) => ({ ...r, file: `plugins/${r.file}` })),
+  ...recipeRecords.filter((r) => r.errors.length).map((r) => ({ ...r, file: `recipes/${r.file}` })),
+];
 if (broken.length) {
   for (const record of broken) console.error(`FAIL  ${record.file}: ${record.errors.join("; ")}`);
-  console.error("\nFix the entries above, or run `npm run validate` for details.");
+  console.error("\nFix the files above, or run `npm run validate` for details.");
   process.exit(1);
 }
+const recipes = recipesById(recipeRecords);
 
 function addedAt(file) {
   try {
@@ -63,7 +72,8 @@ const plugins = [];
 for (const { file, entry } of records) {
   const { $schema: _schema, ...plugin } = entry;
   const stats = await repoStats(plugin.repository);
-  plugins.push({
+  const recipe = recipes.get(plugin.id);
+  const published = {
     ...plugin,
     tags: plugin.tags ?? [],
     addedAt: addedAt(file),
@@ -71,8 +81,10 @@ for (const { file, entry } of records) {
     updatedAt: stats?.updatedAt ?? null,
     defaultBranch: stats?.defaultBranch ?? null,
     archived: stats?.archived ?? false,
-    rexpkg: rexpkgPlan(plugin).installable,
-  });
+  };
+  if (recipe) published.recipe = recipe;
+  published.rexpkg = rexpkgPlan(published).installable;
+  plugins.push(published);
 }
 plugins.sort((a, b) => a.name.localeCompare(b.name, "en"));
 
@@ -87,6 +99,7 @@ const registry = {
 await mkdir(DIST, { recursive: true });
 await writeFile(path.join(DIST, "registry.json"), `${JSON.stringify(registry, null, 2)}\n`);
 await copyFile(SCHEMA_PATH, path.join(DIST, "plugin.schema.json"));
+await copyFile(RECIPE_SCHEMA_PATH, path.join(DIST, "recipe.schema.json"));
 await writeFile(
   path.join(DIST, "index.html"),
   `<!doctype html>
@@ -100,6 +113,7 @@ await writeFile(
 <ul>
   <li><a href="registry.json"><code>registry.json</code></a>, every plugin in one file</li>
   <li><a href="plugin.schema.json"><code>plugin.schema.json</code></a>, the schema for an entry</li>
+  <li><a href="recipe.schema.json"><code>recipe.schema.json</code></a>, the schema for a rexpkg recipe</li>
   <li><a href="${REPO_URL}">Source and how to add a plugin</a></li>
 </ul>
 </html>

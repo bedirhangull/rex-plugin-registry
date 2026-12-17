@@ -1,0 +1,20 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/recipe.schema.json",
+  "module": "rex-worktree",
+  "files": {
+    "lua/init.lua": "lua/rex-worktree/init.lua",
+    "bin/rex-wt": "bin/rex-wt"
+  },
+  "bin": [
+    "rex-wt"
+  ],
+  "replace": {
+    "lua/rex-worktree/init.lua": {
+      "@BINDIR@": "{bin}"
+    }
+  },
+  "notes": [
+    "It binds Ctrl+Cmd+N, Ctrl+Cmd+W and Ctrl+Cmd+P. Set new_key, close_key or switch_key in its options to change one, or to false to turn it off.",
+    "rex-wt needs python3 and git. rex-wt doctor reports its Lua as not set up, because it looks where the plugin's own installer puts it: rexpkg doctor is the check for that part."
+  ]
+}

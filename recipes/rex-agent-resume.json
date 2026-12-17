@@ -1,0 +1,17 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/recipe.schema.json",
+  "module": "rex-agent-resume",
+  "files": {
+    "lua/init.lua": "lua/rex-agent-resume/init.lua",
+    "bin/rex-resume": "bin/rex-resume",
+    "hooks/rex-agy-resume-hook": "bin/rex-agy-resume-hook"
+  },
+  "bin": [
+    "rex-resume",
+    "rex-agy-resume-hook"
+  ],
+  "notes": [
+    "For the Antigravity CLI (agy), turn its hook on yourself: rex-resume install-hook agy --hook-bin {bin}/rex-agy-resume-hook. It writes to agy's hooks file, so rexpkg leaves it to you.",
+    "The commands need python3. rex-resume doctor reports its Lua as not set up, because it looks where the plugin's own installer puts it: rexpkg doctor is the check for that part."
+  ]
+}

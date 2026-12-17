@@ -1,8 +1,8 @@
 // Works out whether rexpkg (https://github.com/bedirhangull/rexpkg) can
 // install a listed plugin, and why not when it can't.
 //
-// rexpkg reads a listing's install steps and follows only the two shapes it
-// can be sure about:
+// There are two ways. rexpkg reads a listing's install steps and follows the
+// two shapes it can be sure about:
 //
 //   - git clone <the plugin's repository> ~/.config/rex/...
 //   - curl one .lua file from the plugin's repository on raw.githubusercontent.com
@@ -10,9 +10,13 @@
 // with an init.lua line that is a plain require("...").setup(...), for the
 // action and keymap types. It never runs the commands.
 //
+// A plugin that needs more, such as a helper command or a release archive,
+// is installed from its recipe in recipes/<id>.json, which Publish puts in
+// registry.json as the entry's `recipe`.
+//
 // This file mirrors internal/recipe/recipe.go in rexpkg: change both
 // together. Both test scripts/testdata/registry-2026-12-17.json and expect
-// the same ten plugins to be installable.
+// the same fourteen plugins to be installable.
 
 const cloneRE = /^git\s+clone\s+(?:--depth[ =]1\s+)?(\S+?)\s+(\S+)$/;
 const rawRE = /https:\/\/raw\.githubusercontent\.com\/([\w.-]+)\/([\w.-]+)\/([\w.-]+)\/([\w./-]+\.lua)(?:\s|$)/;
@@ -20,10 +24,123 @@ const requireRE = /^require\s*\(?\s*["']([\w.-]+)["']\s*\)?/;
 const UNSAFE = /[|;`$&]/;
 
 /**
- * @param {object} entry a registry entry
- * @returns {{ installable: boolean, reason: string | null }}
+ * @param {object} entry a registry entry, with its recipe as `recipe` when it has one
+ * @returns {{ installable: boolean, reason: string | null, recipe: boolean }}
  */
 export function rexpkgPlan(entry) {
+  if (entry.recipe !== undefined) {
+    const problem = checkRecipe(entry.recipe);
+    return problem
+      ? { installable: false, reason: `its recipe isn't valid: ${problem}`, recipe: true }
+      : { installable: true, reason: null, recipe: true };
+  }
+  return { ...fromListing(entry), recipe: false };
+}
+
+const GUIDE = "https://github.com/bedirhangull/rex-plugin-registry/blob/main/AGENTS.md#installable-with-rexpkg";
+
+/**
+ * One or two sentences for a plugin's author: whether rexpkg can install
+ * the plugin, and what would change that. Shown in the Validate summary and
+ * in the reply to the submission form.
+ */
+export function rexpkgSummary(entry, plan = rexpkgPlan(entry)) {
+  if (plan.installable) {
+    const how = plan.recipe ? "installs it from its recipe" : "can install it";
+    return `rexpkg ${how}, so the marketplace shows \`rexpkg install ${entry.id}\` first.`;
+  }
+  let hint = "";
+  if (plan.recipe) {
+    hint = "";
+  } else if (entry.type === "action" || entry.type === "keymap") {
+    hint = ` To change that, give the install steps the shape rexpkg follows: ${GUIDE}`;
+  } else if (entry.type !== "script" && entry.type !== "events") {
+    hint = ` If it is Lua that init.lua loads, with a helper command or a release archive beside it, a recipe makes it installable: ${GUIDE}`;
+  }
+  return `rexpkg can't install it: ${plan.reason}. The marketplace shows the listing's own steps.${hint}`;
+}
+
+const moduleRE = /^[A-Za-z0-9_][A-Za-z0-9_-]*(\.[A-Za-z0-9_][A-Za-z0-9_-]*)*$/;
+const commandRE = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
+const assetRE = /^[A-Za-z0-9._-]+$/;
+const varRE = /\{[a-z]*\}/g;
+const RECIPE_FIELDS = ["module", "files", "bin", "replace", "options", "notes", "release"];
+const RELEASE_FIELDS = ["asset", "checksums", "strip"];
+
+/**
+ * What rexpkg would refuse in a recipe, or null. The same checks as
+ * checkRecipe in rexpkg's recipe.go: the schema is stricter in places, and
+ * this is what decides the `rexpkg` flag.
+ * @returns {string | null}
+ */
+export function checkRecipe(r) {
+  if (r === null || typeof r !== "object" || Array.isArray(r)) return "it isn't an object";
+  for (const key of Object.keys(r)) {
+    if (!RECIPE_FIELDS.includes(key)) return `rexpkg doesn't know the field "${key}"`;
+  }
+  if (typeof r.module !== "string" || !moduleRE.test(r.module)) {
+    return `module ${JSON.stringify(r.module ?? "")} isn't a Lua module name`;
+  }
+  for (const [from, to] of Object.entries(r.files ?? {})) {
+    if (!safeRel(from) || typeof to !== "string" || !safeRel(to)) {
+      return `files maps "${from}" to "${to}", and both must be paths inside the plugin`;
+    }
+  }
+  const seen = new Set();
+  for (const name of r.bin ?? []) {
+    if (typeof name !== "string" || !commandRE.test(name) || seen.has(name)) {
+      return `bin names "${name}", which isn't one command name`;
+    }
+    seen.add(name);
+  }
+  for (const [file, swaps] of Object.entries(r.replace ?? {})) {
+    if (!safeRel(file)) return `replace names "${file}", which isn't a path inside the plugin`;
+    for (const [placeholder, text] of Object.entries(swaps ?? {})) {
+      if (placeholder === "" || typeof text !== "string" || /[\n\r]/.test(placeholder + text)) {
+        return `replace in ${file} has an empty placeholder or a line break`;
+      }
+      const bad = unknownVar(text, ["dir", "bin"]);
+      if (bad) return bad;
+    }
+  }
+  if (r.options !== undefined && r.options !== "") {
+    const table = typeof r.options === "string" ? balanced(r.options.trim()) : null;
+    if (!table || table.tail.trim() !== "" || table.head[0] !== "{") return "options isn't one Lua table";
+    const bad = unknownVar(r.options, ["dir", "bin"]);
+    if (bad) return bad;
+  }
+  for (const note of r.notes ?? []) {
+    const bad = typeof note === "string" ? unknownVar(note, ["dir", "bin"]) : "a note isn't text";
+    if (bad) return bad;
+  }
+  if (r.release !== undefined) {
+    const rel = r.release;
+    if (rel === null || typeof rel !== "object") return "release isn't an object";
+    for (const key of Object.keys(rel)) {
+      if (!RELEASE_FIELDS.includes(key)) return `rexpkg doesn't know the field "release.${key}"`;
+    }
+    if (typeof rel.asset !== "string" || !assetRE.test(rel.asset.replace(varRE, "x"))) {
+      return `release asset "${rel.asset}" isn't a file name`;
+    }
+    const bad = unknownVar(rel.asset, ["tag", "version", "os", "arch"]);
+    if (bad) return bad;
+    if (rel.checksums !== undefined && rel.checksums !== "" && !assetRE.test(String(rel.checksums))) {
+      return `release checksums "${rel.checksums}" isn't a file name`;
+    }
+    const strip = rel.strip ?? 0;
+    if (!Number.isInteger(strip) || strip < 0 || strip > 4) return "release strip must be between 0 and 4";
+  }
+  return null;
+}
+
+function unknownVar(text, known) {
+  for (const v of text.match(varRE) ?? []) {
+    if (!known.includes(v.slice(1, -1))) return `${v} isn't something rexpkg fills in here`;
+  }
+  return null;
+}
+
+function fromListing(entry) {
   const no = (reason) => ({ installable: false, reason });
 
   if (entry.type === "script" || entry.type === "events") {

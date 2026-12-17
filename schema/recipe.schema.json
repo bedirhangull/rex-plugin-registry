@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bedirhangull.github.io/rex-plugin-registry/recipe.schema.json",
+  "title": "rexpkg recipe",
+  "description": "How rexpkg installs a listed plugin that needs more than its Lua in one folder, stored at recipes/<id>.json. rexpkg arranges the plugin as plugins/<id>/ with its Lua under lua/, which goes on package.path, and its commands under bin/.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["module"],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "module": {
+      "description": "The Lua module init.lua would require, such as rex-beside. After the files are copied it has to be at lua/<module>.lua or lua/<module>/init.lua, with dots as folders.",
+      "type": "string",
+      "maxLength": 80,
+      "pattern": "^[A-Za-z0-9_][A-Za-z0-9_-]*(\\.[A-Za-z0-9_][A-Za-z0-9_-]*)*$"
+    },
+    "files": {
+      "description": "What to copy: a file or folder in the repository (or in the release archive), and where it goes in the plugin's folder. Leave it out to copy everything as it is.",
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 64,
+      "propertyNames": { "$ref": "#/$defs/path" },
+      "additionalProperties": { "$ref": "#/$defs/path" }
+    },
+    "bin": {
+      "description": "Commands in the plugin's bin/ that rexpkg links into the person's bin folder, ~/.local/bin unless they chose another.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 64,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+      }
+    },
+    "replace": {
+      "description": "Placeholders to fill in after copying: a file in the plugin's folder, then each placeholder and its text. {dir} stands for the plugin's folder and {bin} for its bin/.",
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 16,
+      "propertyNames": { "$ref": "#/$defs/path" },
+      "additionalProperties": {
+        "type": "object",
+        "minProperties": 1,
+        "maxProperties": 16,
+        "propertyNames": { "minLength": 1, "maxLength": 64, "pattern": "^[^\\n\\r]+$" },
+        "additionalProperties": { "type": "string", "maxLength": 200, "pattern": "^[^\\n\\r]*$" }
+      }
+    },
+    "options": {
+      "description": "The Lua table the plugin's setup starts with, in place of the listing's. {dir} and {bin} work here too.",
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 600,
+      "pattern": "^\\s*\\{"
+    },
+    "notes": {
+      "description": "Shown after an install: what is left for the person to do, and what the plugin binds or needs.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": { "type": "string", "minLength": 8, "maxLength": 320 }
+    },
+    "release": {
+      "description": "Take the files from the repository's latest GitHub release instead of its source tree, for a plugin that ships a built program.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["asset", "checksums"],
+      "properties": {
+        "asset": {
+          "description": "The .tar.gz to download. {tag}, {version} (the tag without a leading v), {os} (darwin, linux) and {arch} (arm64, amd64) are filled in.",
+          "type": "string",
+          "maxLength": 120,
+          "pattern": "^[A-Za-z0-9._{}-]+\\.(tar\\.gz|tgz)$"
+        },
+        "checksums": {
+          "description": "The release file that lists each asset's SHA-256, as sha256sum writes it. rexpkg refuses an archive that doesn't match.",
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        "strip": {
+          "description": "How many leading folders to drop from every path in the archive.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        }
+      }
+    }
+  },
+  "$defs": {
+    "path": {
+      "description": "A path that stays inside the plugin: no leading slash, no . or .. parts.",
+      "type": "string",
+      "maxLength": 160,
+      "pattern": "^[A-Za-z0-9_@+-][A-Za-z0-9._@+-]*(/[A-Za-z0-9_@+-][A-Za-z0-9._@+-]*)*$"
+    }
+  }
+}

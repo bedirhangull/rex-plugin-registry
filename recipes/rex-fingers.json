@@ -1,0 +1,13 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/recipe.schema.json",
+  "module": "rex-fingers",
+  "release": {
+    "asset": "rex-fingers-{tag}-{os}-{arch}.tar.gz",
+    "checksums": "SHA256SUMS",
+    "strip": 1
+  },
+  "options": "{ binary = \"{bin}/rex-fingers\" }",
+  "notes": [
+    "It binds Alt+F and Alt+Shift+F. Set key or window_key in its options to change them."
+  ]
+}

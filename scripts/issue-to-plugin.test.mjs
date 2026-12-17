@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { parseForm, toEntry } from "./issue-to-plugin.mjs";
+import { acceptedComment, parseForm, toEntry } from "./issue-to-plugin.mjs";
 import { loadEntries, schemaErrors, validateAll } from "./lib.mjs";
 
 const BODY = [
@@ -130,4 +130,15 @@ test("every entry in plugins/ is valid", async () => {
   const broken = records.filter((r) => r.errors.length).map((r) => `${r.file}: ${r.errors.join("; ")}`);
 
   assert.deepEqual(broken, []);
+});
+
+test("the reply says whether rexpkg can install the plugin", () => {
+  const entry = toEntry(parseForm(BODY), "ada");
+  const reply = acceptedComment(entry, "ada").join("\n");
+  assert.match(reply, /plugins\/project-picker-two\.json/);
+  assert.match(reply, /rexpkg can install it, so the marketplace shows `rexpkg install project-picker-two` first\./);
+
+  const script = acceptedComment({ ...entry, install: { command: "curl -fsSL https://example.com/install.sh | sh" } }, "ada").join("\n");
+  assert.match(script, /rexpkg can't install it: it installs with its own script\./);
+  assert.match(script, /AGENTS\.md#installable-with-rexpkg/);
 });

@@ -10,6 +10,7 @@ import { access, appendFile, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { PLUGINS_DIR, loadEntries, ordered, schemaErrors, validateAll } from "./lib.mjs";
+import { rexpkgSummary } from "./rexpkg.mjs";
 
 const SCHEMA_URL = "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json";
 
@@ -80,6 +81,18 @@ export function toEntry(form, issueAuthor) {
   return ordered(entry);
 }
 
+/** The reply to a submission that passed every check. */
+export function acceptedComment(entry, author) {
+  return [
+    `Thanks @${author}! The form checks out, so I opened a pull request that adds \`plugins/${entry.id}.json\`.`,
+    "",
+    // The entry passed the schema, so its id and type are safe to quote.
+    `**Installing it:** ${rexpkgSummary(entry)}`,
+    "",
+    "A maintainer will take a look. To change anything, edit this issue and the pull request updates itself.",
+  ];
+}
+
 async function exists(file) {
   try {
     await access(file);
@@ -117,11 +130,7 @@ async function main() {
 
   const ok = errors.length === 0;
   const comment = ok
-    ? [
-        `Thanks @${issue.user.login}! The form checks out, so I opened a pull request that adds \`plugins/${entry.id}.json\`.`,
-        "",
-        "A maintainer will take a look. To change anything, edit this issue and the pull request updates itself.",
-      ]
+    ? acceptedComment(entry, issue.user.login)
     : [
         `Thanks @${issue.user.login}! A few things need fixing before this can go in:`,
         "",

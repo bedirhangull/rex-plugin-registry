@@ -9,6 +9,8 @@ body:
         Fill this in and a bot opens the pull request for you. You can edit the issue afterwards and the pull request follows.
 
         The plugin must live in a **public GitHub repository** with a license and a README that says how to install it.
+
+        **One command to install it.** People install listed plugins with [rexpkg](https://github.com/bedirhangull/rexpkg): `rexpkg install <id>`. It works for your plugin when the two install fields below look like their examples: a `git clone` of your repository into `~/.config/rex/plugins/<id>`, and one `require("plugins.<id>").setup{ ... }` line. The bot's reply tells you whether it does, and what to change if not. A plugin with a helper command or a built program can be installed that way too: say so in the issue and a maintainer adds what rexpkg needs. Anything else is listed with your own steps.
   - type: input
     id: name
     attributes:
@@ -21,7 +23,7 @@ body:
     id: id
     attributes:
       label: Plugin ID
-      description: Lowercase letters, digits and hyphens. Becomes the URL and the file name.
+      description: Lowercase letters, digits and hyphens. Becomes the URL, the file name, the folder people install into, and what they type after `rexpkg install`.
       placeholder: project-picker
     validations:
       required: true
@@ -109,14 +111,16 @@ body:
     id: install-command
     attributes:
       label: Install command
-      description: The shell command that fetches the plugin.
+      description: |
+        The shell command that fetches the plugin. For `rexpkg install` to work, make it exactly a `git clone` of the repository above into `~/.config/rex/plugins/<id>`, with `init.lua` at the root of the repository (or at the path above). A single-file plugin can `curl` its one `.lua` file from `raw.githubusercontent.com` instead. rexpkg never runs this command: it reads it to find where the Lua is.
       placeholder: git clone https://github.com/you/rex-project-picker ~/.config/rex/plugins/project-picker
       render: shell
   - type: textarea
     id: install-config
     attributes:
       label: Config snippet
-      description: Lua to add to ~/.config/rex/init.lua, if the plugin is loaded from there.
+      description: |
+        Lua to add to ~/.config/rex/init.lua, if the plugin is loaded from there. For `rexpkg install` to work, make it one `require("plugins.<id>")` line, with `.setup{ ... }` if the plugin takes options. The options written here are what people start with, so give only ones the plugin works with out of the box.
       placeholder: require("plugins.project-picker").setup()
       render: lua
   - type: input
@@ -134,5 +138,7 @@ body:
           required: true
         - label: The README explains how to install and use the plugin.
           required: true
+        - label: The plugin loads with `setup()` and no options, and binds no key the person did not ask for.
+          required: false
         - label: I wrote this plugin or have the author's permission to list it.
           required: true

@@ -1,51 +1,62 @@
 // Says whether rexpkg can install the plugins a pull request adds or changes.
 // The Validate workflow runs it and shows the result in the job summary. It
 // never fails: a plugin rexpkg can't install is still welcome.
-//   node scripts/rexpkg-report.mjs            the entries changed since HEAD^1
-//   node scripts/rexpkg-report.mjs <file>...  these entries
+//   node scripts/rexpkg-report.mjs          the plugins whose entry or recipe changed since HEAD^1
+//   node scripts/rexpkg-report.mjs <id>...  these plugins
 import { execFileSync } from "node:child_process";
 import { appendFile, readFile } from "node:fs/promises";
 import path from "node:path";
-import { ROOT } from "./lib.mjs";
-import { rexpkgPlan } from "./rexpkg.mjs";
+import { PLUGINS_DIR, RECIPES_DIR, ROOT, publishedRecipe } from "./lib.mjs";
+import { rexpkgPlan, rexpkgSummary } from "./rexpkg.mjs";
 
-let files = process.argv.slice(2);
-if (files.length === 0) {
+let ids = process.argv.slice(2).map((arg) => path.basename(arg, ".json"));
+if (ids.length === 0) {
   try {
-    files = execFileSync("git", ["diff", "--name-only", "--diff-filter=AM", "HEAD^1", "--", "plugins/*.json"], {
-      cwd: ROOT,
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "ignore"],
-    })
+    ids = execFileSync(
+      "git",
+      ["diff", "--name-only", "--diff-filter=AM", "HEAD^1", "--", "plugins/*.json", "recipes/*.json"],
+      { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] },
+    )
       .split("\n")
-      .filter(Boolean);
+      .filter(Boolean)
+      .map((file) => path.basename(file, ".json"));
   } catch {
-    files = [];
+    ids = [];
   }
 }
 
-const lines = [];
-for (const file of files) {
-  let entry;
+async function readJSON(file) {
   try {
-    entry = JSON.parse(await readFile(path.resolve(ROOT, file), "utf8"));
+    return JSON.parse(await readFile(file, "utf8"));
   } catch {
-    continue;
+    return null;
   }
-  const plan = rexpkgPlan(entry);
-  if (plan.installable) {
-    lines.push(`- **${entry.id}**: rexpkg can install it, so the marketplace shows \`rexpkg install ${entry.id}\` first.`);
-  } else {
-    const hint = entry.type === "action" || entry.type === "keymap"
-      ? " If you'd like rexpkg to install it, AGENTS.md says which install steps it follows."
+}
+
+// What a pull request holds is untrusted: keep it on one line, and from
+// forming a workflow command of its own.
+const oneLine = (text) => String(text).replace(/[\r\n%]+/g, " ").replaceAll("::", ": :");
+
+const lines = [];
+for (const id of [...new Set(ids)].sort()) {
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) continue;
+  const entry = await readJSON(path.join(PLUGINS_DIR, `${id}.json`));
+  if (!entry || typeof entry !== "object") continue;
+  const recipe = await readJSON(path.join(RECIPES_DIR, `${id}.json`));
+  const listed = recipe && typeof recipe === "object" ? { ...entry, id, recipe: publishedRecipe(recipe) } : { ...entry, id };
+  let line = `- **${id}**: ${oneLine(rexpkgSummary(listed, rexpkgPlan(listed)))}`;
+  if (listed.recipe) {
+    const links = Array.isArray(listed.recipe.bin) && listed.recipe.bin.length
+      ? ` It links ${listed.recipe.bin.map((name) => `\`${oneLine(name)}\``).join(", ")} into people's bin folder.`
       : "";
-    lines.push(`- **${entry.id}**: rexpkg can't install it: ${plan.reason}. The marketplace shows the listing's own steps.${hint}`);
+    line += ` Its recipe is \`recipes/${id}.json\`: read it with the entry.${links}`;
   }
+  lines.push(line);
 }
 
 const text = lines.length
   ? `### rexpkg\n\n${lines.join("\n")}\n`
-  : "### rexpkg\n\nNo plugin entries changed.\n";
+  : "### rexpkg\n\nNo plugin entries or recipes changed.\n";
 console.log(text);
 if (process.env.GITHUB_STEP_SUMMARY) {
   await appendFile(process.env.GITHUB_STEP_SUMMARY, `${text}\n`);

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/recipe.schema.json",
+  "module": "rex-beside",
+  "files": {
+    "bin": "bin",
+    "libexec": "libexec",
+    "lua": "lua"
+  },
+  "bin": [
+    "beside"
+  ],
+  "notes": [
+    "rexpkg installs the beside command and the Lua it talks to. The agent skill and hooks are separate: the plugin's README has the steps."
+  ]
+}
