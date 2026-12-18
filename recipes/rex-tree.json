@@ -1,0 +1,22 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/recipe.schema.json",
+  "module": "rextree",
+  "release": {
+    "asset": "rextree_{os}_{arch}.tar.gz",
+    "checksums": "checksums.txt"
+  },
+  "files": {
+    "rextree": "bin/rextree",
+    "rextree.lua": "lua/rextree.lua"
+  },
+  "bin": [
+    "rextree"
+  ],
+  "options": "{ bin = \"{bin}/rextree\" }",
+  "notes": [
+    "It adds Open File Tree to the command palette. Set key in its options to bind it, or side = \"left\" to open the tree on the left.",
+    "To open the tree with every Claude Code session, add its plugin: claude plugin marketplace add travelingflwr/rex-tree, then claude plugin install rextree@rex-tree.",
+    "For Codex, run {bin}/rextree setup codex, then trust the hook in Codex's /hooks. It edits Codex's hooks.json, so rexpkg leaves it to you.",
+    "Before rexpkg remove rex-tree, run {bin}/rextree setup codex --remove if you added the Codex hook."
+  ]
+}
