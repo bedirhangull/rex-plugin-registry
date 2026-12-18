@@ -1,0 +1,17 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/recipe.schema.json",
+  "module": "tkmp",
+  "release": {
+    "asset": "tkmp-{tag}-{os}-{arch}.tar.gz",
+    "checksums": "SHA256SUMS",
+    "strip": 1
+  },
+  "bin": [
+    "tkmp"
+  ],
+  "options": "{ key = \"cmd+shift+m\" }",
+  "notes": [
+    "It binds Cmd+Shift+M. Set key in its options to change it, or take key out to bind nothing.",
+    "The tkmp command also works on its own in any terminal with kitty graphics: tkmp FILE.md"
+  ]
+}
