@@ -1,0 +1,18 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/recipe.schema.json",
+  "module": "rexq",
+  "release": {
+    "asset": "rexq-{tag}-{os}-{arch}.tar.gz",
+    "checksums": "SHA256SUMS",
+    "strip": 1
+  },
+  "bin": [
+    "rexq"
+  ],
+  "options": "{ key = \"shift+cmd+i\" }",
+  "notes": [
+    "Nothing is collected until you add the Claude Code hooks: {bin}/rexq install claude. It edits Claude Code's settings, so rexpkg leaves it to you. For Pi sessions, {bin}/rexq install pi.",
+    "It binds Shift+Cmd+I to show and hide the panel. Set key in its options to change it, or to false for none.",
+    "Before rexpkg remove rexq, run {bin}/rexq uninstall: it takes the hooks out of Claude Code's settings, which would otherwise call a binary that is gone."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "rexq",
+  "name": "rexq",
+  "description": "Collects the questions Claude Code and Pi agents leave for you into one floating panel, where you answer, snooze, mark done, or jump to the agent.",
+  "type": "integration",
+  "repository": "https://github.com/tfcace/rexq",
+  "author": {
+    "name": "Assaf Schwartz",
+    "github": "tfcace"
+  },
+  "license": "MIT",
+  "tags": [
+    "agents",
+    "claude-code",
+    "pi",
+    "questions",
+    "inbox",
+    "panel"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "install": {
+    "command": "go install github.com/tfcace/rexq/cmd/rexq@latest && PATH=\"$(go env GOPATH)/bin:$PATH\" rexq install"
+  }
+}
