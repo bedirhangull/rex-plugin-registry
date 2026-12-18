@@ -1,0 +1,29 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "tkmp",
+  "name": "tkmp",
+  "description": "Opens the Markdown file nearest the cursor in a live preview beside the pane, with Mermaid diagrams and big headings drawn as images.",
+  "type": "action",
+  "repository": "https://github.com/tfcace/tkmp",
+  "author": {
+    "name": "Assaf Schwartz",
+    "github": "tfcace"
+  },
+  "license": "MIT",
+  "tags": [
+    "markdown",
+    "preview",
+    "mermaid",
+    "diagrams",
+    "viewer",
+    "agents"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "minRexVersion": "1.0.2",
+  "install": {
+    "command": "cargo install --git https://github.com/tfcace/tkmp && curl -fsSL -o ~/.config/rex/tkmp.lua https://raw.githubusercontent.com/tfcace/tkmp/main/rex/tkmp.lua",
+    "config": "require(\"tkmp\").setup{ key = \"cmd+shift+m\" }"
+  }
+}
