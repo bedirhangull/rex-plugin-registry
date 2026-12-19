@@ -1,0 +1,23 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "session-auto-name",
+  "name": "Session Auto Name",
+  "description": "Rename new Rex sessions to their terminal's current directory and keep the name in sync as you change directories.",
+  "type": "events",
+  "repository": "https://github.com/overstarry/rex-session-auto-name",
+  "author": {
+    "name": "ming jiang",
+    "github": "overstarry"
+  },
+  "license": "MIT",
+  "tags": [
+    "sessions",
+    "naming",
+    "directories",
+    "automation"
+  ],
+  "minRexVersion": "1.0",
+  "install": {
+    "command": "git clone https://github.com/overstarry/rex-session-auto-name ~/.local/share/rex-session-auto-name && ~/.local/share/rex-session-auto-name/install.sh"
+  }
+}
