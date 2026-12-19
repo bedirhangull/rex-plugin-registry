@@ -1,0 +1,28 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "rex-lights",
+  "name": "Rex Lights",
+  "description": "macOS floating light bar, menu bar icon, and desktop pet showing live Rex agent status with terminal previews and quick prompt replies.",
+  "type": "integration",
+  "repository": "https://github.com/rampagege/rex-lights",
+  "author": {
+    "name": "rampagege",
+    "github": "rampagege"
+  },
+  "license": "MIT",
+  "tags": [
+    "agents",
+    "claude-code",
+    "codex",
+    "status",
+    "preview",
+    "menubar"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "minRexVersion": "1.0",
+  "install": {
+    "command": "curl -fsSL https://raw.githubusercontent.com/rampagege/rex-lights/main/scripts/install.sh | sh"
+  }
+}
