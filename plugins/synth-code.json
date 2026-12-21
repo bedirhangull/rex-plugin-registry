@@ -1,0 +1,26 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "synth-code",
+  "name": "Synth Code",
+  "description": "Open Glyph evidence, inspect agent work, and resume Synth Code research from Rex.",
+  "type": "integration",
+  "repository": "https://github.com/synth-laboratories/synth-code",
+  "homepage": "https://github.com/synth-laboratories/synth-code/blob/main/docs/CUSTOMIZE.md#rex-lua-setup",
+  "author": {
+    "name": "Synth Laboratories",
+    "github": "synth-laboratories"
+  },
+  "license": "Apache-2.0",
+  "tags": [
+    "agents",
+    "research",
+    "glyph"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "install": {
+    "command": "uv tool install synth-code==0.0.6 && \"$(uv tool dir --bin)/synth-code\" rex setup && \"$(uv tool dir --bin)/synth-code\" rex doctor",
+    "config": "require(\"synth_code\")"
+  }
+}
