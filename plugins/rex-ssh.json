@@ -22,7 +22,7 @@
     "macos",
     "linux"
   ],
-  "minRexVersion": "1.1",
+  "minRexVersion": "1.0",
   "install": {
     "command": "curl -fsSL https://github.com/hellolib/rex-ssh/releases/latest/download/install.sh | bash"
   }
