@@ -1,0 +1,29 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "crickets",
+  "name": "crickets",
+  "description": "Charts visits, stars and downloads of your open source projects, with your launch posts marked on the same days.",
+  "type": "action",
+  "repository": "https://github.com/NMitchem/crickets",
+  "author": {
+    "name": "Noah Mitchem",
+    "github": "NMitchem"
+  },
+  "license": "MIT",
+  "tags": [
+    "analytics",
+    "github",
+    "open-source",
+    "npm",
+    "pypi",
+    "chart"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "minRexVersion": "1.0.1",
+  "install": {
+    "command": "brew install nmitchem/tap/crickets && git clone https://github.com/NMitchem/crickets ~/.config/rex/plugins/crickets",
+    "config": "require(\"plugins.crickets\").setup{ key = \"cmd+shift+l\" }"
+  }
+}
