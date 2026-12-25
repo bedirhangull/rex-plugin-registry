@@ -1,0 +1,28 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "agent-usage",
+  "name": "Agent Usage",
+  "description": "Show Claude Code, Codex, Gemini CLI, opencode and Pi token usage and 5h/weekly limits in the command palette and a live monitor pane.",
+  "type": "action",
+  "repository": "https://github.com/BertiKarsunke/rex-cc-codex-monitor",
+  "author": {
+    "name": "BertiKarsunke",
+    "github": "BertiKarsunke"
+  },
+  "license": "MIT",
+  "tags": [
+    "ai-agents",
+    "claude-code",
+    "codex",
+    "usage",
+    "palette"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "minRexVersion": "1.0.1",
+  "install": {
+    "command": "git clone https://github.com/BertiKarsunke/rex-cc-codex-monitor ~/.config/rex/plugins/agent-usage",
+    "config": "require(\"plugins.agent-usage\").setup()"
+  }
+}
