@@ -1,0 +1,28 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "doodlebug",
+  "name": "doodlebug",
+  "description": "Lets you draw on a screenshot in a pane and pastes your marks and notes into the coding agent beside it.",
+  "type": "action",
+  "repository": "https://github.com/NMitchem/doodlebug",
+  "author": {
+    "name": "Noah Mitchem",
+    "github": "NMitchem"
+  },
+  "license": "MIT",
+  "tags": [
+    "screenshots",
+    "annotation",
+    "feedback",
+    "claude-code",
+    "agents"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "minRexVersion": "1.0.1",
+  "install": {
+    "command": "brew install nmitchem/tap/doodlebug && git clone https://github.com/NMitchem/doodlebug ~/.config/rex/plugins/doodlebug",
+    "config": "require(\"plugins.doodlebug\").setup{ clipboard_key = \"cmd+shift+m\" }"
+  }
+}
