@@ -1,0 +1,28 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "unyap",
+  "name": "unyap",
+  "description": "Draws a long Markdown file as a small clickable page and has Claude Code explain each part in plain words.",
+  "type": "action",
+  "repository": "https://github.com/NMitchem/unyap",
+  "author": {
+    "name": "Noah Mitchem",
+    "github": "NMitchem"
+  },
+  "license": "MIT",
+  "tags": [
+    "markdown",
+    "viewer",
+    "reader",
+    "claude-code",
+    "agents"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "minRexVersion": "1.0.1",
+  "install": {
+    "command": "brew install nmitchem/tap/unyap && git clone https://github.com/NMitchem/unyap ~/.config/rex/plugins/unyap",
+    "config": "require(\"plugins.unyap\").setup{ key = \"cmd+shift+r\" }"
+  }
+}
