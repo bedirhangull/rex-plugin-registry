@@ -1,0 +1,28 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "rex-bots",
+  "name": "rex-bots",
+  "description": "Run up to four coding agents in separate Git worktrees, with a dashboard that asks you only when a decision is needed.",
+  "type": "integration",
+  "repository": "https://github.com/xiahuaaaa/rex-bots",
+  "author": {
+    "name": "xiahuaaaa",
+    "github": "xiahuaaaa"
+  },
+  "license": "MIT",
+  "tags": [
+    "agents",
+    "git-worktree",
+    "dashboard",
+    "automation",
+    "workflow"
+  ],
+  "platforms": [
+    "macos",
+    "linux"
+  ],
+  "minRexVersion": "1.0",
+  "install": {
+    "command": "brew install xiahuaaaa/tap/rex-bots && rex-bots rex install --no-keys"
+  }
+}
