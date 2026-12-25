@@ -1,0 +1,28 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "whydisk",
+  "name": "whydisk",
+  "description": "Shows what fills your Mac's disk as a chart you click through, what grew since the last scan, and what could be deleted.",
+  "type": "action",
+  "repository": "https://github.com/NMitchem/whydisk",
+  "author": {
+    "name": "Noah Mitchem",
+    "github": "NMitchem"
+  },
+  "license": "MIT",
+  "tags": [
+    "disk",
+    "storage",
+    "cleanup",
+    "chart",
+    "macos"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "minRexVersion": "1.0.1",
+  "install": {
+    "command": "brew install nmitchem/tap/whydisk && git clone https://github.com/NMitchem/whydisk ~/.config/rex/plugins/whydisk",
+    "config": "require(\"plugins.whydisk\").setup{ key = \"cmd+shift+d\" }"
+  }
+}
