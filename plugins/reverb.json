@@ -1,0 +1,30 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "reverb",
+  "name": "Reverb",
+  "description": "Review a document in a Rex pane, leave notes on its lines, and send them back to your coding agent.",
+  "type": "integration",
+  "repository": "https://github.com/nurel07/rex-packs",
+  "path": "reverb",
+  "author": {
+    "name": "nurel07",
+    "github": "nurel07"
+  },
+  "license": "MIT",
+  "tags": [
+    "review",
+    "markdown",
+    "annotations",
+    "agents",
+    "claude-code",
+    "codex"
+  ],
+  "platforms": [
+    "macos",
+    "linux"
+  ],
+  "minRexVersion": "1.1.0",
+  "install": {
+    "command": "git clone https://github.com/nurel07/rex-packs ~/.config/rex/rex-packs && ~/.config/rex/rex-packs/reverb/install.sh"
+  }
+}
