@@ -1,0 +1,28 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "wiplash",
+  "name": "wiplash",
+  "description": "Charts the uncommitted, unpushed and unreleased changes in every project you work on with Claude Code.",
+  "type": "action",
+  "repository": "https://github.com/NMitchem/wiplash",
+  "author": {
+    "name": "Noah Mitchem",
+    "github": "NMitchem"
+  },
+  "license": "MIT",
+  "tags": [
+    "git",
+    "projects",
+    "claude-code",
+    "agents",
+    "chart"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "minRexVersion": "1.0.1",
+  "install": {
+    "command": "brew install nmitchem/tap/wiplash && git clone https://github.com/NMitchem/wiplash ~/.config/rex/plugins/wiplash",
+    "config": "require(\"plugins.wiplash\").setup{ key = \"cmd+shift+b\" }"
+  }
+}
