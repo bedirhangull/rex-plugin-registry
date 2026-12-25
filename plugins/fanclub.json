@@ -1,0 +1,28 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "fanclub",
+  "name": "fanclub",
+  "description": "Shows how much memory and CPU each Claude Code session uses, with the builds, tests and servers it started.",
+  "type": "action",
+  "repository": "https://github.com/NMitchem/fanclub",
+  "author": {
+    "name": "Noah Mitchem",
+    "github": "NMitchem"
+  },
+  "license": "MIT",
+  "tags": [
+    "cpu",
+    "memory",
+    "processes",
+    "claude-code",
+    "agents"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "minRexVersion": "1.0.1",
+  "install": {
+    "command": "brew install nmitchem/tap/fanclub && git clone https://github.com/NMitchem/fanclub ~/.config/rex/plugins/fanclub",
+    "config": "require(\"plugins.fanclub\").setup{ key = \"cmd+shift+h\" }"
+  }
+}
