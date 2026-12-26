@@ -1,0 +1,15 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "rex-collab",
+  "name": "Rex Collab",
+  "description": "Coordinate Codex, Claude Code, Antigravity CLI and OMP across Rex panes, assign tasks and verify reports from one conversation.",
+  "type": "integration",
+  "repository": "https://github.com/tinytub/rex-collab",
+  "author": { "name": "tinytub", "github": "tinytub" },
+  "license": "MIT",
+  "tags": ["agents", "skills", "codex", "claude-code", "antigravity", "omp"],
+  "platforms": ["macos"],
+  "install": {
+    "command": "npx skills add tinytub/rex-collab -g -a codex claude-code antigravity-cli -y"
+  }
+}
