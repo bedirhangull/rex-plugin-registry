@@ -23,6 +23,6 @@
   "minRexVersion": "1.0.1",
   "install": {
     "command": "brew install nmitchem/tap/whydisk && git clone https://github.com/NMitchem/whydisk ~/.config/rex/plugins/whydisk",
-    "config": "require(\"plugins.whydisk\").setup{ key = \"cmd+shift+d\" }"
+    "config": "require(\"plugins.whydisk\").setup()"
   }
 }
