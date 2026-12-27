@@ -20,7 +20,8 @@
   ],
   "platforms": [
     "macos",
-    "linux"
+    "linux",
+    "windows"
   ],
   "minRexVersion": "1.0",
   "install": {
