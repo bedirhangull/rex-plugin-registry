@@ -1,0 +1,29 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "rex-tracker",
+  "name": "rex-tracker",
+  "description": "A beads board in a Rex pane: what is being worked on, ready and waiting, with each agent's live state.",
+  "type": "action",
+  "repository": "https://github.com/mgarabed/rex-tracker",
+  "author": {
+    "name": "Mike Garabedian",
+    "github": "mgarabed"
+  },
+  "license": "MIT",
+  "tags": [
+    "beads",
+    "issues",
+    "agents",
+    "board"
+  ],
+  "platforms": [
+    "macos",
+    "ios",
+    "linux"
+  ],
+  "minRexVersion": "1.0",
+  "install": {
+    "command": "git clone https://github.com/mgarabed/rex-tracker ~/.config/rex/plugins/rex-tracker",
+    "config": "require(\"plugins.rex-tracker\").setup()"
+  }
+}
