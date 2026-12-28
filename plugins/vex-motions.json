@@ -1,0 +1,28 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "vex-motions",
+  "name": "Vex Motions",
+  "description": "Practise Vim motions in short daily rounds, with a coach that spots slow habits while you edit in Neovim.",
+  "type": "action",
+  "repository": "https://github.com/d-daemon/vex-motions",
+  "author": {
+    "name": "Armani Tran Ung",
+    "github": "d-daemon"
+  },
+  "license": "MIT",
+  "tags": [
+    "vim",
+    "neovim",
+    "learning",
+    "game",
+    "practice"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "minRexVersion": "1.0.1",
+  "install": {
+    "command": "git clone https://github.com/d-daemon/vex-motions ~/.config/rex/plugins/vex-motions",
+    "config": "require(\"plugins.vex-motions\").setup()"
+  }
+}
