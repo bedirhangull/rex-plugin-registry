@@ -1,0 +1,30 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "anona-compute",
+  "name": "Anona Compute",
+  "description": "Create, open, pause, resume, fork and delete Anona Compute cloud sandboxes from the command palette.",
+  "type": "action",
+  "repository": "https://github.com/anonalabs/rex-anona-compute",
+  "author": {
+    "name": "Anona Labs",
+    "github": "anonalabs"
+  },
+  "license": "Apache-2.0",
+  "homepage": "https://compute.anonalabs.com",
+  "tags": [
+    "sandbox",
+    "cloud",
+    "ai-agents",
+    "microvm",
+    "palette"
+  ],
+  "platforms": [
+    "macos",
+    "linux"
+  ],
+  "minRexVersion": "1.0.1",
+  "install": {
+    "command": "git clone https://github.com/anonalabs/rex-anona-compute ~/.config/rex/plugins/anona-compute",
+    "config": "require(\"plugins.anona-compute\").setup()"
+  }
+}
