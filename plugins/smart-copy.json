@@ -1,0 +1,29 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "smart-copy",
+  "name": "Smart Copy",
+  "description": "Unwrap TUI soft-wrapped lines and continuation indent on the clipboard while preserving lists, tables, and code blocks.",
+  "type": "action",
+  "repository": "https://github.com/gr00v1n/rex-smart-copy",
+  "author": {
+    "name": "gr00v1n",
+    "github": "gr00v1n"
+  },
+  "license": "MIT",
+  "tags": [
+    "clipboard",
+    "copy",
+    "unwrap",
+    "markdown",
+    "tui",
+    "agents"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "minRexVersion": "1.0",
+  "install": {
+    "command": "git clone https://github.com/gr00v1n/rex-smart-copy ~/.config/rex/plugins/smart-copy",
+    "config": "require(\"plugins.smart-copy\").setup()"
+  }
+}
