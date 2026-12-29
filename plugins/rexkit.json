@@ -1,0 +1,30 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "rexkit",
+  "name": "RexKit",
+  "description": "The framework for building Rex blocks, with images, GIFs, any font, and live data in a few lines of Lua.",
+  "type": "integration",
+  "repository": "https://github.com/ZBGC/rexkit",
+  "author": {
+    "name": "ZBGC",
+    "github": "ZBGC"
+  },
+  "license": "MIT",
+  "tags": [
+    "blocks",
+    "framework",
+    "images",
+    "lua",
+    "rust",
+    "wallpaper"
+  ],
+  "platforms": [
+    "macos",
+    "linux"
+  ],
+  "minRexVersion": "1.1.0",
+  "install": {
+    "command": "curl -fsSL https://raw.githubusercontent.com/ZBGC/rexkit/main/install.sh | sh",
+    "run": "PATH=\"$HOME/.local/bin:$PATH\"; rexkit new my-block && cd my-block && rexkit dev"
+  }
+}
