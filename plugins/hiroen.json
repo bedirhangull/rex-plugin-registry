@@ -1,0 +1,30 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "hiroen",
+  "name": "hiroen",
+  "description": "Float hiroen, a read-only view of a git repository's changes, commits, branches and worktrees, over the window for the focused pane.",
+  "type": "action",
+  "repository": "https://github.com/mei28/hiroen",
+  "path": "rex",
+  "author": {
+    "name": "mei",
+    "github": "mei28"
+  },
+  "license": "MIT",
+  "tags": [
+    "git",
+    "diff",
+    "changes",
+    "history",
+    "branches",
+    "worktrees"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "minRexVersion": "1.0.1",
+  "install": {
+    "command": "curl -fsSL --create-dirs -o ~/.config/rex/plugins/hiroen/init.lua https://raw.githubusercontent.com/mei28/hiroen/main/rex/hiroen.lua",
+    "config": "require(\"plugins.hiroen\").setup()"
+  }
+}
