@@ -1,0 +1,31 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "rex-snippets",
+  "name": "rex-snippets",
+  "description": "Snippet manager for Rex: save reusable commands with tags and notes, search them, and insert or run them in the focused terminal.",
+  "type": "action",
+  "repository": "https://github.com/hellolib/rex-snippets",
+  "path": "lua",
+  "author": {
+    "name": "hellolib",
+    "github": "hellolib"
+  },
+  "license": "MIT",
+  "tags": [
+    "snippets",
+    "commands",
+    "terminal-ui",
+    "search",
+    "insert",
+    "run"
+  ],
+  "platforms": [
+    "macos",
+    "linux",
+    "windows"
+  ],
+  "minRexVersion": "1.1",
+  "install": {
+    "command": "curl -fsSL https://github.com/hellolib/rex-snippets/releases/latest/download/install.sh | bash"
+  }
+}
