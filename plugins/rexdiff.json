@@ -1,0 +1,27 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "rexdiff",
+  "name": "rexdiff",
+  "description": "Review what your coding agent changed in a Rex pane, leave line comments, and send them back to the agent.",
+  "type": "integration",
+  "repository": "https://github.com/rednafi/rexdiff",
+  "author": {
+    "name": "Redowan Delowar",
+    "github": "rednafi"
+  },
+  "license": "MIT",
+  "tags": [
+    "git",
+    "diff",
+    "review",
+    "code-review",
+    "agents",
+    "tui"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "install": {
+    "command": "brew tap rednafi/rexdiff https://github.com/rednafi/rexdiff && brew trust rednafi/rexdiff && brew install --cask rexdiff && rexdiff install"
+  }
+}
