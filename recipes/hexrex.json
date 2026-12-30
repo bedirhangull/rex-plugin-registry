@@ -1,0 +1,22 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/recipe.schema.json",
+  "module": "hexrex",
+  "release": {
+    "asset": "hexrex_{os}_{arch}.tar.gz",
+    "checksums": "checksums.txt"
+  },
+  "files": {
+    "hexrex": "bin/hexrex",
+    "lua/hexrex.lua": "lua/hexrex.lua",
+    "LICENSE": "LICENSE",
+    "THEMES.md": "THEMES.md",
+    "licenses": "licenses"
+  },
+  "bin": [
+    "hexrex"
+  ],
+  "notes": [
+    "Open the command palette and choose HexRex: Browse Themes. No key is bound unless you set key in its options.",
+    "Themes you save stay in Rex after rexpkg remove hexrex. Delete them in Rex's Settings."
+  ]
+}
