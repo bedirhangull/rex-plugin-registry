@@ -2,7 +2,7 @@
   "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
   "id": "vex-motions",
   "name": "Vex Motions",
-  "description": "Practise Vim motions in short daily rounds, with a coach that spots slow habits while you edit in Neovim.",
+  "description": "Practice Vim motions in short daily rounds, with a coach that spots slow habits while you edit in Neovim.",
   "type": "action",
   "repository": "https://github.com/d-daemon/vex-motions",
   "author": {
