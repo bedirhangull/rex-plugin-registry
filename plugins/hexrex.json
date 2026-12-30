@@ -1,0 +1,28 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "hexrex",
+  "name": "HexRex",
+  "description": "Browse hundreds of terminal themes, preview them live in every pane of the tab, and save one for light mode, dark mode, or both.",
+  "type": "action",
+  "repository": "https://github.com/d-daemon/hexrex",
+  "author": {
+    "name": "Armani Tran Ung",
+    "github": "d-daemon"
+  },
+  "license": "MIT",
+  "tags": [
+    "themes",
+    "colors",
+    "appearance",
+    "dark-mode",
+    "light-mode",
+    "tui"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "minRexVersion": "1.0.1",
+  "install": {
+    "command": "brew install d-daemon/tap/hexrex && hexrex setup"
+  }
+}
