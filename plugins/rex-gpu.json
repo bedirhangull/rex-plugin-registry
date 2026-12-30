@@ -1,0 +1,20 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "rex-gpu",
+  "name": "Rex GPU",
+  "description": "Monitor NVIDIA GPUs, per-GPU processes, and vLLM, SGLang, or 1CatRT token throughput with 60 FPS Retina charts.",
+  "type": "action",
+  "repository": "https://github.com/superjackche/rex-gpu",
+  "author": {
+    "name": "Jack Che",
+    "github": "superjackche"
+  },
+  "license": "MIT",
+  "tags": ["gpu", "nvidia", "monitoring", "vllm", "sglang", "telemetry"],
+  "platforms": ["macos", "linux"],
+  "minRexVersion": "1.0",
+  "install": {
+    "command": "git clone https://github.com/superjackche/rex-gpu ~/.config/rex/plugins/rex-gpu",
+    "config": "require(\"plugins.rex-gpu\").setup()"
+  }
+}
