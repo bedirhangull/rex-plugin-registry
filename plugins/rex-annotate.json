@@ -1,0 +1,30 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "rex-annotate",
+  "name": "rex-annotate",
+  "description": "Comment on text you select in terminals, then paste all the comments as one Markdown message into another pane, such as a coding agent's prompt.",
+  "type": "action",
+  "repository": "https://github.com/naviret/rex-annotate",
+  "author": {
+    "name": "naviret",
+    "github": "naviret"
+  },
+  "license": "MIT",
+  "tags": [
+    "annotations",
+    "selection",
+    "markdown",
+    "clipboard",
+    "agents",
+    "review"
+  ],
+  "platforms": [
+    "macos",
+    "linux"
+  ],
+  "minRexVersion": "1.0.1",
+  "install": {
+    "command": "git clone https://github.com/naviret/rex-annotate ~/.local/share/rex-annotate-src && ~/.local/share/rex-annotate-src/install.sh",
+    "config": "require(\"rex-annotate\").setup{}"
+  }
+}

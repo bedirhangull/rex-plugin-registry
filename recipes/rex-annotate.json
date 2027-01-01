@@ -1,0 +1,16 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/recipe.schema.json",
+  "module": "rex-annotate",
+  "release": {
+    "asset": "rex-annotate-{os}-{arch}.tar.gz",
+    "checksums": "SHA256SUMS",
+    "strip": 1
+  },
+  "bin": [
+    "rex-annotate"
+  ],
+  "notes": [
+    "It binds Cmd+A, Cmd+Shift+A, Cmd+S and Cmd+Shift+S. Cmd+A and Cmd+Shift+S take the place of Rex's Select All and Toggle Toolbar Layout. Set keys.annotate, keys.manager, keys.send or keys.paste in its options to change one, or to false to turn it off.",
+    "On Linux it needs wl-clipboard, xclip or xsel."
+  ]
+}
